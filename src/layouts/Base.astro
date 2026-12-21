@@ -23,6 +23,7 @@ interface Props {
   ogImageHeight?: number;
   skipHreflang?: boolean;
   hideHeader?: boolean;
+  hideFooter?: boolean;
   /**
    * Explicit URL of this page in the other locale (overrides getAlternateUrl for
    * the language switcher and hreflang). `null` hides the language switcher.
@@ -30,7 +31,7 @@ interface Props {
   alternateUrl?: string | null;
 }
 
-const { hideHeader, alternateUrl, ...props } = Astro.props;
+const { hideHeader, hideFooter, alternateUrl, ...props } = Astro.props;
 const locale = Astro.currentLocale ?? 'gl';
 ---
 
@@ -59,7 +60,7 @@ const locale = Astro.currentLocale ?? 'gl';
     <main>
       <slot />
     </main>
-    <Footer />
+    {!hideFooter && <Footer />}
     <CookieBanner />
     <NewsletterPopup />
   </body>

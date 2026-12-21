@@ -15,18 +15,63 @@ test("home routes use one localized shared component", async () => {
   assert.match(es, /HomePage locale="es"/);
 });
 
-test("new home is a brand hub that links to the workshop landing", async () => {
+test("home is the Residencia IA 2027 page", async () => {
   const home = await read("components/HomePage.astro");
 
-  assert.match(home, /heroTitle: "IA para datos sensibles"/);
-  assert.match(home, /name: "Langdock"/);
-  assert.match(home, /toolsDataNote/);
-  assert.match(home, /getWorkshopsOpenFirst\(campaign\)/);
-  assert.match(home, /talleres-otono-2026/);
-  assert.match(home, /sara-testimonial\.webp/);
-  assert.match(home, /sara-testimonial-480\.webp/);
-  assert.match(home, /residencia-ia-galicia/);
-  assert.doesNotMatch(home, /PUBLIC_STRIPE_LINK/);
-  assert.match(home, /openWorkshop\.stripeUrl/);
+  for (const price of ["540", "650", "770"]) assert.match(home, new RegExp(price));
+  assert.match(home, /1–4 abril 2027/);
+  assert.match(home, /1 al 4 de abril/);
+  assert.match(home, /Do xoves 1 ao domingo 4 de abril/);
+  assert.match(home, /Borja/);
+  assert.match(home, /Iago/);
+  assert.match(home, /Residencia IA 2027 en Anceu · 1–4 abril · Rural GPT/);
+  assert.match(home, /entorno-anceu-og\.webp/);
+  assert.match(home, /hideHeader/);
+  for (const id of ["resultados", "residencia", "equipo", "talleres", "faq"]) {
+    assert.match(home, new RegExp(`id="${id}"`));
+  }
+});
+
+test("home drops the old campaign content and forbidden wording", async () => {
+  const home = await read("components/HomePage.astro");
+
+  assert.doesNotMatch(home, /Semana Santa/i);
+  assert.doesNotMatch(home, /G-P-T/);
+  assert.doesNotMatch(home, /IA para datos sensibles/);
+  assert.doesNotMatch(home, /28 de noviembre|28 de novembro/);
+  assert.doesNotMatch(home, /getWorkshopsOpenFirst/);
   assert.doesNotMatch(home, /room-102/);
+});
+
+test("reservation and Instagram constants fall back when empty", async () => {
+  const home = await read("components/HomePage.astro");
+
+  assert.match(home, /const RESIDENCE_STRIPE_URL = ""/);
+  assert.match(home, /const INSTAGRAM_URL = ""/);
+  assert.match(
+    home,
+    /mailto:hola@ruralgpt\.gal\?subject=Reserva%20Residencia%20IA%202027/,
+  );
+  assert.match(home, /residencia-ia-galicia/);
+});
+
+test("home draws its own nav with language switch and opens the newsletter", async () => {
+  const [home, popup] = await Promise.all([
+    read("components/HomePage.astro"),
+    read("components/NewsletterPopup.astro"),
+  ]);
+
+  assert.match(home, /getAlternateUrl/);
+  assert.match(home, /openNewsletter/);
+  assert.match(popup, /window as any\)\.openNewsletter/);
+});
+
+test("home uses responsive photos with the existing variants", async () => {
+  const home = await read("components/HomePage.astro");
+
+  for (const name of ["entorno-anceu", "sara-testimonial", "comida-incluida", "equipo"]) {
+    assert.match(home, new RegExp(`${name}`));
+  }
+  assert.match(home, /srcset/);
+  assert.match(home, /\[480, 800, 1200\]/);
 });

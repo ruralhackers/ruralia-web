@@ -1,856 +1,788 @@
 ---
 import { Image } from "astro:assets";
-import heroPhoto from "../assets/images/ruralia-1.jpg";
+import aerialPhoto from "../assets/images/ruralia-1.jpg";
 import Base from "../layouts/Base.astro";
-import { getTalleresCampaign, getWorkshopPath, getWorkshopsOpenFirst, type Locale } from "../data/talleres-otono-2026";
-import "../styles/editorial.css";
-import SectionTag from "./ui/SectionTag.astro";
-import EditorialSplit from "./ui/EditorialSplit.astro";
-import CtaBand from "./ui/CtaBand.astro";
+import { getAlternateUrl } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 
 interface Props {
-  locale: Locale;
+  locale: "gl" | "es";
 }
 
 const { locale } = Astro.props;
 const isGl = locale === "gl";
-const campaign = getTalleresCampaign(locale);
-const landingUrl = isGl
-  ? "/talleres-otono-2026/"
-  : "/es/talleres-otono-2026/";
-// Taller con reservas abiertas: pago directo con Stripe desde la home.
-const openWorkshop = getWorkshopsOpenFirst(campaign).find((workshop) => !workshop.closed);
-const programUrl = openWorkshop ? getWorkshopPath(locale, openWorkshop) : landingUrl;
-const residenceUrl = isGl
-  ? "/residencia-ia-galicia/"
-  : "/es/residencia-ia-galicia/";
+const t = useTranslations(locale);
 
-const copy = isGl
-  ? {
-      seoTitle: "Rural GPT · IA para datos sensibles · Obradoiro o 28 de novembro en Anceu",
-      seoDescription:
-        "Formación presencial de IA en Anceu. Próximo taller: IA para asesorías, xestorías e departamentos de administración, 28 de novembro, 199 € + IVA, comida incluída. Rural Hackers × Anceu Coliving.",
-      heroLabel: "Obradoiro presencial · 28 de novembro · Anceu Coliving",
-      heroTitle: "IA para datos sensibles",
-      heroBody:
-        "A túa clientela non debería atopar o erro antes ca ti. Formación nova para asesorías, xestorías e administración: revisar facturas, cadralas co banco e protexer os datos da túa clientela.",
-      heroCta: "Ver o programa",
-      reserveCta: "Reservar praza",
-      definitionTag: "Que é Rural GPT",
-      definition:
-        "Formación presencial de IA aplicada no rural galego. Unha iniciativa de Rural Hackers e Anceu Coliving para profesionais que queren avanzar sen perderse no ruído.",
-      principles: [
-        "Formación presencial, cos teus procesos reais e con ferramentas que si se poden usar cando manexas datos sensibles.",
-      ],
-      workshopsTag: "Agora en Rural GPT",
-      workshopsTitle: "Un sprint máis antes de Nadal.",
-      workshopsIntro:
-        "Un día intensivo, grupo de 15 persoas e comida incluída. O 28 de novembro, IA para asesorías, xestorías e departamentos de administración, cumprindo o RGPD. O taller de Produtividade xa se celebrou o 31 de outubro.",
-      workshopCta: "Ver programa e reservar",
-      testimonialTag: "O que xa pasou",
-      testimonialTitle: "Unha tarefa de media hora. Agora, un botón.",
-      testimonial:
-        "Sara optimizaba 80 imaxes á man cada día. Na primeira Residencia Rural GPT construíu o seu propio executable e reduciu o traballo a menos dun minuto.",
-      testimonialConclusion:
-        "Iso é Rural GPT: solucións reais, sinxelas e creadas por ti.",
-      toolsTag: "Ferramentas que traballamos",
-      toolsTitle: "A ferramenta correcta para cada problema.",
-      toolsIntro:
-        "Non ensinamos marcas por moda. Comparamos, escollemos e aplicamos as que realmente encaixan co teu traballo.",
-      toolsDataNote:
-        "Ollo cos datos: non todas estas ferramentas serven para traballar con información da túa clientela. Para iso usamos servizos con garantías de confidencialidade e modelos aloxados na UE, como Langdock.",
-      gptIntro:
-        "Millóns de persoas usan ChatGPT cada día. Ti vaslles dar un novo significado a estas letras.",
-      gpt: [
-        ["G", "Xerativo", "Xera textos, ideas, código e prototipos que antes levaban horas."],
-        ["P", "Preentrenado", "Aproveita unha enorme base de coñecemento para o teu contexto real."],
-        ["T", "Transformador", "Transforma a linguaxe e, ben aplicado, tamén a túa forma de traballar."],
-      ],
-      archiveTag: "Edición anterior",
-      archiveTitle: "Residencia IA · Xuño 2026 — Esgotada",
-      archiveBody:
-        "A primeira edición esgotou as 12 prazas. Profesionais de hostalaría, márketing, educación e xestión saíron con ferramentas configuradas e automatizacións funcionando.",
-      archiveCta: "Ver a edición anterior",
-      finalTitle: "Un día. Un problema. Unha solución real.",
-      finalBody:
-        "28 novembro · Asesorías, xestorías e administración — 199 € + IVA",
-      contactTitle: "Tes dúbidas? Escríbenos",
-      name: "O teu nome",
-      email: "ti@email.com",
-      message: "Cóntanos a túa dúbida ou situación...",
-      send: "Enviar mensaxe",
-    }
-  : {
-      seoTitle: "Rural GPT · IA para datos sensibles · Taller el 28 de noviembre en Anceu",
-      seoDescription:
-        "Formación presencial de IA en Anceu. Próximo taller: IA para asesorías, gestorías y departamentos de administración, 28 de noviembre, 199 € + IVA, comida incluida. Rural Hackers × Anceu Coliving.",
-      heroLabel: "Taller presencial · 28 de noviembre · Anceu Coliving",
-      heroTitle: "IA para datos sensibles",
-      heroBody:
-        "Tu clientela no debería encontrar el error antes que tú. Formación nueva para asesorías, gestorías y administración: revisar facturas, cuadrarlas con el banco y proteger los datos de tu clientela.",
-      heroCta: "Ver el programa",
-      reserveCta: "Reservar plaza",
-      definitionTag: "Qué es Rural GPT",
-      definition:
-        "Formación presencial de IA aplicada en el rural gallego. Una iniciativa de Rural Hackers y Anceu Coliving para profesionales que quieren avanzar sin perderse en el ruido.",
-      principles: [
-        "Formación presencial, con tus procesos reales y con herramientas que sí se pueden usar cuando manejas datos sensibles.",
-      ],
-      workshopsTag: "Ahora en Rural GPT",
-      workshopsTitle: "Un sprint más antes de Navidad.",
-      workshopsIntro:
-        "Un día intensivo, grupo de 15 personas y comida incluida. El 28 de noviembre, IA para asesorías, gestorías y departamentos de administración, cumpliendo el RGPD. El taller de Productividad ya se celebró el 31 de octubre.",
-      workshopCta: "Ver programa y reservar",
-      testimonialTag: "Lo que ya ocurrió",
-      testimonialTitle: "Una tarea de media hora. Ahora, un botón.",
-      testimonial:
-        "Sara optimizaba 80 imágenes a mano cada día. En la primera Residencia Rural GPT construyó su propio ejecutable y redujo el trabajo a menos de un minuto.",
-      testimonialConclusion:
-        "Eso es Rural GPT: soluciones reales, sencillas y creadas por ti.",
-      toolsTag: "Herramientas que trabajamos",
-      toolsTitle: "La herramienta correcta para cada problema.",
-      toolsIntro:
-        "No enseñamos marcas por moda. Comparamos, elegimos y aplicamos las que realmente encajan con tu trabajo.",
-      toolsDataNote:
-        "Ojo con los datos: no todas estas herramientas sirven para trabajar con información de tu clientela. Para eso usamos servicios con garantías de confidencialidad y modelos alojados en la UE, como Langdock.",
-      gptIntro:
-        "Millones de personas usan ChatGPT cada día. Tú vas a darles un nuevo significado a estas letras.",
-      gpt: [
-        ["G", "Generativo", "Genera textos, ideas, código y prototipos que antes llevaban horas."],
-        ["P", "Preentrenado", "Aprovecha una enorme base de conocimiento para tu contexto real."],
-        ["T", "Transformador", "Transforma el lenguaje y, bien aplicado, también tu forma de trabajar."],
-      ],
-      archiveTag: "Edición anterior",
-      archiveTitle: "Residencia IA · Junio 2026 — Agotada",
-      archiveBody:
-        "La primera edición agotó las 12 plazas. Profesionales de hostelería, marketing, educación y gestión salieron con herramientas configuradas y automatizaciones funcionando.",
-      archiveCta: "Ver la edición anterior",
-      finalTitle: "Un día. Un problema. Una solución real.",
-      finalBody:
-        "28 noviembre · Asesorías, gestorías y administración — 199 € + IVA",
-      contactTitle: "¿Tienes dudas? Escríbenos",
-      name: "Tu nombre",
-      email: "tu@email.com",
-      message: "Cuéntanos tu duda o situación...",
-      send: "Enviar mensaje",
-    };
+// Inscription link (Stripe). Empty until it exists: buttons fall back to mailto.
+const RESIDENCE_STRIPE_URL = "";
+// Rural GPT Instagram. Empty until we have it: falls back to the June residence page.
+const INSTAGRAM_URL = "";
 
-const tools: Array<{ name: string; desc: string; logo?: string; badge?: string; featured?: boolean; href: string }> = [
+// Price tiers. `until` is the last day (inclusive) of each tier, as ISO date.
+const TIERS = [
+  { price: 540, until: "2027-01-06" },
+  { price: 650, until: "2027-02-15" },
+  { price: 770, until: "2027-12-31" },
+];
+const today = new Date().toISOString().slice(0, 10);
+const currentIndex = Math.max(
+  0,
+  TIERS.findIndex((tier) => today <= tier.until),
+);
+const currentPrice = TIERS[currentIndex].price;
+const isEarlyBird = currentIndex === 0;
+
+const reserveUrl =
+  RESIDENCE_STRIPE_URL ||
+  "mailto:hola@ruralgpt.gal?subject=Reserva%20Residencia%20IA%202027";
+const resultsUrl =
+  INSTAGRAM_URL ||
+  (isGl ? "/residencia-ia-galicia/" : "/es/residencia-ia-galicia/");
+const alternatePath = getAlternateUrl(Astro.url.pathname, locale);
+const homeUrl = isGl ? "/" : "/es/";
+
+const photo = (name: string) => ({
+  src: `/images/talleres-otono-2026/${name}-800.webp`,
+  srcset: [480, 800, 1200]
+    .map((w) => `/images/talleres-otono-2026/${name}-${w}.webp ${w}w`)
+    .join(", "),
+});
+
+const es = {
+  seoTitle: "Residencia IA 2027 en Anceu · 1–4 abril · Rural GPT",
+  seoDescription:
+    "Aprende IA desde una aldea: 3 días en Anceu Coliving con Rural Hackers para trabajar tus casos reales. Formación, alojamiento y comidas incluidas. Early bird 540 €, IVA incluido.",
+  nav: ["Inicio", "Residencia 2027", "Resultados", "Equipo", "Talleres", "FAQ"],
+  navCta: "Reserva",
+  navAria: "Principal",
+  langAria: "Cambiar a gallego",
+  heroLabel: "Residencia IA · 1–4 abril 2027 · Anceu Coliving",
+  heroTitle: "Aprende IA desde una aldea",
+  heroTitleGreen: "y vuelve pensando con asistentes virtuales",
+  heroBody:
+    "Unos días en Anceu, con el respaldo de Rural Hackers, para trabajar tus propios casos, compartirlos con otros profesionales y volver a casa con otra forma de organizar tu trabajo.",
+  ctaEarly: "Reserva con precio early bird · 540 €, IVA incluido",
+  ctaNow: `Reserva tu plaza · ${currentPrice} €, IVA incluido`,
+  heroSmall: "Formación, alojamiento y todas las comidas incluidas · 12 plazas",
+  heroAlt: "Grupo de la residencia de junio comiendo en el robledal de Anceu",
+  stats: [
+    ["12", "/12", "plazas agotadas en junio de 2026"],
+    ["80", "→1'", "imágenes al día, ahora en menos de un minuto"],
+    ["540", "€", "early bird, IVA incluido"],
+  ],
+  resultsTitle: "Lo que sale de",
+  resultsTitleAccent: "Anceu",
+  resultsBody:
+    "Sara optimizaba 80 imágenes a mano cada día. En la primera Residencia Rural GPT construyó su propio ejecutable y ahora ese trabajo le lleva menos de un minuto.",
+  resultsCta: "Ver más resultados",
+  saraAlt: "Sara trabajando en su portátil en Anceu",
+  stories: [
+    [
+      "Sara · Residencia IA, junio 2026",
+      "«Optimizaba 80 imágenes a mano cada día; con el ejecutable que construí en la residencia, ahora me lleva menos de un minuto.»",
+    ],
+    [
+      "Borja · Docente",
+      "Dedicaba mucho tiempo a la parte administrativa de su trabajo como docente. Consiguió automatizarla y lo que aprendió le permitió lanzar Educación 2.0, un proyecto de formación en IA para profes.",
+    ],
+    [
+      "Iago · Gestoría",
+      "Montó un sistema de IA para su gestoría cumpliendo la ley de protección de datos (RGPD y LOPDGDD).",
+    ],
+  ],
+  buildTitle: "Qué se construye",
+  builds: [
+    ["Apps publicadas", "Una página o una pequeña aplicación en internet, hecha por ti aunque no programes."],
+    ["Herramientas conectadas", "Trabajan con tu correo, tu calendario o tus hojas de cálculo y se encargan de lo repetitivo."],
+    ["Tu perfil de contexto", "Un documento que explica a cualquier asistente quién eres y cómo trabajas."],
+  ],
+  whyTitle: "Todos los cursos de IA te prometen lo mismo,",
+  whyTitleGreen: "pero casi ninguno te da tiempo",
+  whyIntro:
+    "Lo difícil es tener calma para probar la IA en tu trabajo, equivocarte, preguntar y que lo visto se asiente. Por eso la residencia la hacemos en una aldea gallega, lejos de las prisas y con mucho trabajo fuera de la pantalla.",
+  aerialAlt: "Vista aérea de Anceu entre robles, junto al río",
+  why: [
+    ["Tiempo para asimilar", "Entre sesión y sesión hay espacio para aplicar lo visto a tus tareas reales y volver al grupo con dudas de verdad."],
+    ["Pensar con asistentes virtuales", "Trabajamos cómo plantear un problema, qué le pides a la IA y qué decides tú, y buena parte se hace hablando, paseando y con papel."],
+    ["Una red que sigue después", "Compartes casa, mesa y proyectos con profesionales de sectores distintos, y el grupo sigue activo cuando termina la residencia."],
+    ["Anceu × Rural Hackers", "Un coliving en plena aldea pensado para trabajar y convivir, con el respaldo de Rural Hackers."],
+  ],
+  whyClose: "Formación de calidad,",
+  whyCloseGreen: "sin magia ni humo",
+  whyCloseRest: ": lo que funciona hoy, aplicado a lo que haces tú.",
+  resLabel: "Residencia IA · 1–4 abril 2027",
+  resTitle: "El mismo programa, tres precios:",
+  resTitleGreen: "cuanto antes reserves, mejor",
+  tiers: [
+    "Early bird · hasta el 6 de enero",
+    "Hasta el 15 de febrero",
+    "Desde el 16 de febrero",
+  ],
+  now: "AHORA",
+  vat: "IVA incluido",
+  resText:
+    "La residencia es exactamente la misma en los tres tramos; lo único que cambia es el momento en que reservas. Todos los paquetes incluyen la formación, el alojamiento en Anceu Coliving y todas las comidas.",
+  facts: [
+    ["Cuándo", "Del jueves 1 al domingo 4 de abril de 2027 · 3 días, 3 noches"],
+    ["Plazas", "12"],
+    ["Dónde", "Anceu Coliving"],
+    ["Incluye", "Formación, alojamiento y todas las comidas"],
+  ],
+  resCta: `Reserva tu plaza a ${currentPrice} €`,
+  foodAlt: "Paella en la terraza de Anceu durante la residencia",
+  teamTitle: "Formación de profesionales",
+  teamTitleGreen: "que usan la IA cada día",
+  teamIntro:
+    "La IA cambia cada pocas semanas, así que revisamos el temario antes de cada edición y enseñamos lo que se usa en el momento de la formación.",
+  teamPhotoAlt: "Sesión de la residencia en la sala de Anceu",
+  team: [
+    ["Nacho Márquez", "Cofundador de Rural Hackers", "Formador con muchos años de experiencia y un trabajo práctico intenso en IA. Explica desde la aplicación real y adapta cada sesión al nivel de quien tiene delante."],
+    ["Agustín Jamardo", "Anceu Coliving · Rural Hackers", "Ingeniero de software especializado en back-end. Fundó Anceu Coliving en 2020, es cofundador de Rural Hackers y lleva más de doce años trabajando en remoto y construyendo herramientas con IA."],
+  ],
+  teamSmall: "Rural GPT es una iniciativa de Rural Hackers y Anceu Coliving.",
+  workshopsTitle: "Talleres de un día",
+  workshopsBody:
+    "Jornadas presenciales en Anceu sobre un tema concreto, con grupo reducido y comida incluida.",
+  workshopsCta: "Avísame del próximo",
+  workshopsSmall: "Te avisamos por la newsletter de Rural GPT.",
+  dataTitle: "Tus datos, protegidos",
+  dataBody:
+    "Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD, con herramientas con garantías de confidencialidad y modelos alojados en la UE, como Langdock.",
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    ["¿Necesito conocimientos técnicos?", "Las formaciones están pensadas para profesionales sin perfil técnico y partimos de tus tareas reales."],
+    ["¿Qué tengo que llevar?", "Tu portátil y una lista de las tareas que más tiempo te quitan."],
+    ["¿Qué incluye el precio?", "Todos los paquetes incluyen la formación, el alojamiento en Anceu Coliving y todas las comidas."],
+    ["¿Puedo facturarlo a mi empresa?", "Sí. Te hacemos factura a nombre de tu empresa."],
+    ["¿Qué pasa después?", "El grupo sigue activo para resolver dudas y mantener el contacto con el resto de participantes."],
+  ],
+  closeTitle: "Del 1 al 4 de abril, la IA se aprende",
+  closeTitleAccent: "en una aldea",
+  closeBody:
+    "Unos días para salir del ruido, trabajar tus casos reales y volver con otra manera de pensar tu trabajo.",
+};
+
+const gl: typeof es = {
+  seoTitle: "Residencia IA 2027 en Anceu · 1–4 abril · Rural GPT",
+  seoDescription:
+    "Aprende IA desde unha aldea: 3 días en Anceu Coliving con Rural Hackers para traballar os teus casos reais. Formación, aloxamento e comidas incluídas. Early bird 540 €, IVE incluído.",
+  nav: ["Inicio", "Residencia 2027", "Resultados", "Equipo", "Obradoiros", "FAQ"],
+  navCta: "Reserva",
+  navAria: "Principal",
+  langAria: "Cambiar a castelán",
+  heroLabel: "Residencia IA · 1–4 abril 2027 · Anceu Coliving",
+  heroTitle: "Aprende IA desde unha aldea",
+  heroTitleGreen: "e volve pensando con asistentes virtuais",
+  heroBody:
+    "Uns días en Anceu, co respaldo de Rural Hackers, para traballar os teus propios casos, compartilos con outros profesionais e volver á casa con outra forma de organizar o teu traballo.",
+  ctaEarly: "Reserva con prezo early bird · 540 €, IVE incluído",
+  ctaNow: `Reserva a túa praza · ${currentPrice} €, IVE incluído`,
+  heroSmall: "Formación, aloxamento e todas as comidas incluídas · 12 prazas",
+  heroAlt: "Grupo da residencia de xuño comendo no souto de Anceu",
+  stats: [
+    ["12", "/12", "prazas esgotadas en xuño de 2026"],
+    ["80", "→1'", "imaxes ao día, agora en menos dun minuto"],
+    ["540", "€", "early bird, IVE incluído"],
+  ],
+  resultsTitle: "O que sae de",
+  resultsTitleAccent: "Anceu",
+  resultsBody:
+    "Sara optimizaba 80 imaxes a man cada día. Na primeira Residencia Rural GPT construíu o seu propio executable e agora ese traballo lévaille menos dun minuto.",
+  resultsCta: "Ver máis resultados",
+  saraAlt: "Sara traballando no seu portátil en Anceu",
+  stories: [
+    [
+      "Sara · Residencia IA, xuño 2026",
+      "«Optimizaba 80 imaxes a man cada día; co executable que construín na residencia, agora lévame menos dun minuto.»",
+    ],
+    [
+      "Borja · Docente",
+      "Conseguiu automatizar a parte administrativa do seu traballo docente e o aprendido permitiulle lanzar Educación 2.0, un proxecto de formación en IA para profesorado.",
+    ],
+    [
+      "Iago · Xestoría",
+      "Montou un sistema de IA para a súa xestoría cumprindo a Lei de protección de datos (RXPD e LOPDGDD).",
+    ],
+  ],
+  buildTitle: "Que se constrúe",
+  builds: [
+    ["Apps publicadas", "Unha páxina ou unha pequena aplicación en internet, feita por ti aínda que non programes."],
+    ["Ferramentas conectadas", "Traballan co teu correo, o teu calendario ou as túas follas de cálculo e encárganse do repetitivo."],
+    ["O teu perfil de contexto", "Un documento que explica a calquera asistente quen es e como traballas."],
+  ],
+  whyTitle: "Todos os cursos de IA prométenche o mesmo,",
+  whyTitleGreen: "pero case ningún che dá tempo",
+  whyIntro:
+    "O difícil é ter calma para probar a IA no teu traballo, equivocarte, preguntar e que o visto se asente. Por iso a residencia facémola nunha aldea galega, lonxe das présas e con moito traballo fóra da pantalla.",
+  aerialAlt: "Vista aérea de Anceu entre carballos, xunto ao río",
+  why: [
+    ["Tempo para asimilar", "Entre sesión e sesión hai espazo para aplicar o visto ás túas tarefas reais e volver ao grupo con dúbidas de verdade."],
+    ["Pensar con asistentes virtuais", "Traballamos como formular un problema, que lle pides á IA e que decides ti, e boa parte faise falando, paseando e con papel."],
+    ["Unha rede que segue despois", "Compartes casa, mesa e proxectos con profesionais de sectores distintos, e o grupo segue activo cando remata a residencia."],
+    ["Anceu × Rural Hackers", "Un coliving en plena aldea pensado para traballar e convivir, co respaldo de Rural Hackers."],
+  ],
+  whyClose: "Formación de calidade,",
+  whyCloseGreen: "sen maxia nin fume",
+  whyCloseRest: ": o que funciona hoxe, aplicado ao que fas ti.",
+  resLabel: "Residencia IA · 1–4 abril 2027",
+  resTitle: "O mesmo programa, tres prezos:",
+  resTitleGreen: "canto antes reserves, mellor",
+  tiers: [
+    "Early bird · ata o 6 de xaneiro",
+    "Ata o 15 de febreiro",
+    "Desde o 16 de febreiro",
+  ],
+  now: "AGORA",
+  vat: "IVE incluído",
+  resText:
+    "A residencia é exactamente a mesma nos tres tramos; o único que cambia é o momento no que reservas. Todos os paquetes inclúen a formación, o aloxamento en Anceu Coliving e todas as comidas.",
+  facts: [
+    ["Cando", "Do xoves 1 ao domingo 4 de abril de 2027 · 3 días, 3 noites"],
+    ["Prazas", "12"],
+    ["Onde", "Anceu Coliving"],
+    ["Inclúe", "Formación, aloxamento e todas as comidas"],
+  ],
+  resCta: `Reserva a túa praza a ${currentPrice} €`,
+  foodAlt: "Paella na terraza de Anceu durante a residencia",
+  teamTitle: "Formación de profesionais",
+  teamTitleGreen: "que usan a IA cada día",
+  teamIntro:
+    "A IA cambia cada poucas semanas, así que revisamos o temario antes de cada edición e ensinamos o que se usa no momento da formación.",
+  teamPhotoAlt: "Sesión da residencia na sala de Anceu",
+  team: [
+    ["Nacho Márquez", "Cofundador de Rural Hackers", "Formador con moitos anos de experiencia e un traballo práctico intenso en IA. Explica desde a aplicación real e adapta cada sesión ao nivel de quen ten diante."],
+    ["Agustín Jamardo", "Anceu Coliving · Rural Hackers", "Enxeñeiro de software especializado en back-end. Fundou Anceu Coliving en 2020, é cofundador de Rural Hackers e leva máis de doce anos traballando en remoto e construíndo ferramentas con IA."],
+  ],
+  teamSmall: "Rural GPT é unha iniciativa de Rural Hackers e Anceu Coliving.",
+  workshopsTitle: "Obradoiros dun día",
+  workshopsBody:
+    "Xornadas presenciais en Anceu sobre un tema concreto, con grupo reducido e comida incluída.",
+  workshopsCta: "Avísame do próximo",
+  workshopsSmall: "Avisámoste pola newsletter de Rural GPT.",
+  dataTitle: "Os teus datos, protexidos",
+  dataBody:
+    "Se traballas con información de clientes, ensinámosche a facelo cumprindo o RXPD e a LOPDGDD, con ferramentas con garantías de confidencialidade e modelos aloxados na UE, como Langdock.",
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    ["Necesito coñecementos técnicos?", "As formacións están pensadas para profesionais sen perfil técnico e partimos das túas tarefas reais."],
+    ["Que teño que levar?", "O teu portátil e unha lista das tarefas que máis tempo che quitan."],
+    ["Que inclúe o prezo?", "Todos os paquetes inclúen a formación, o aloxamento en Anceu Coliving e todas as comidas."],
+    ["Podo facturalo á miña empresa?", "Si. Facémosche factura a nome da túa empresa."],
+    ["Que pasa despois?", "O grupo segue activo para resolver dúbidas e manter o contacto co resto de participantes."],
+  ],
+  closeTitle: "Do 1 ao 4 de abril, a IA apréndese",
+  closeTitleAccent: "nunha aldea",
+  closeBody:
+    "Uns días para saír do ruído, traballar os teus casos reais e volver con outra maneira de pensar o teu traballo.",
+};
+
+const copy = isGl ? gl : es;
+const reserveLabel = isEarlyBird ? copy.ctaEarly : copy.ctaNow;
+const navIds = ["top", "residencia", "resultados", "equipo", "talleres", "faq"];
+
+const schema = [
   {
-    name: "Langdock",
-    desc: isGl
-      ? "Modelos de IA aloxados na UE para traballar con datos da túa clientela."
-      : "Modelos de IA alojados en la UE para trabajar con datos de tu clientela.",
-    badge: "UE",
-    featured: true,
-    href: "https://www.langdock.com",
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Rural GPT",
+    url: "https://ruralgpt.gal",
+    description: copy.seoDescription,
+    foundingDate: "2026",
+    member: [
+      { "@type": "Organization", name: "Rural Hackers" },
+      { "@type": "Organization", name: "Anceu Coliving" },
+    ],
   },
   {
-    name: "ChatGPT",
-    desc: isGl
-      ? "Texto, análise e asistentes para o traballo diario."
-      : "Texto, análisis y asistentes para el trabajo diario.",
-    logo: "/logos/openai.svg",
-    href: "https://chatgpt.com",
-  },
-  {
-    name: "Claude",
-    desc: isGl
-      ? "Razoamento, documentos longos e creación de artefactos."
-      : "Razonamiento, documentos largos y creación de artefactos.",
-    logo: "/logos/anthropic.svg",
-    href: "https://claude.ai",
-  },
-  {
-    name: "Make",
-    desc: isGl
-      ? "Automatización de fluxos entre aplicacións sen programar."
-      : "Automatización de flujos entre aplicaciones sin programar.",
-    logo: "/logos/make.svg",
-    href: "https://make.com",
-  },
-  {
-    name: "NotebookLM",
-    desc: isGl
-      ? "Coñecemento e investigación a partir dos teus documentos."
-      : "Conocimiento e investigación a partir de tus documentos.",
-    logo: "/logos/notebooklm.svg",
-    href: "https://notebooklm.google.com",
-  },
-  {
-    name: "Cursor",
-    desc: isGl
-      ? "Constrúe ferramentas con IA, tamén se non programas."
-      : "Construye herramientas con IA, aunque no programes.",
-    logo: "/logos/cursor.svg",
-    href: "https://cursor.com",
-  },
-  {
-    name: "Grok",
-    desc: isGl
-      ? "O asistente de IA de xAI."
-      : "El asistente de IA de xAI.",
-    logo: "/logos/grok.svg",
-    href: "https://grok.com",
-  },
-  {
-    name: "Gemini",
-    desc: isGl
-      ? "A IA integrada no ecosistema de Google."
-      : "La IA integrada en el ecosistema de Google.",
-    logo: "/logos/googlegemini.svg",
-    href: "https://gemini.google.com",
-  },
-  {
-    name: "OpenClaw",
-    desc: isGl
-      ? "Axente de IA de código aberto."
-      : "Agente de IA de código abierto.",
-    logo: "/logos/openclaw.svg",
-    href: "https://openclaw.ai",
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: copy.faq.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
   },
 ];
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Rural GPT",
-  url: "https://ruralgpt.gal",
-  description: copy.seoDescription,
-  foundingDate: "2026",
-  member: [
-    { "@type": "Organization", name: "Rural Hackers" },
-    { "@type": "Organization", name: "Anceu Coliving" },
-  ],
-};
+const hero = photo("entorno-anceu");
+const sara = photo("sara-testimonial");
+const food = photo("comida-incluida");
+const team = photo("equipo");
 ---
 
 <Base
   title={copy.seoTitle}
   description={copy.seoDescription}
   keywords={[
+    "Residencia IA 2027",
     "formación IA Galicia",
-    "taller IA presencial",
-    "IA para profesionais",
+    "curso IA presencial",
     "Rural GPT",
   ]}
   schema={schema}
   ogImage="/images/talleres-otono-2026/entorno-anceu-og.webp"
   ogImageWidth={1200}
   ogImageHeight={630}
+  hideHeader
+  hideFooter
 >
-  <div class="editorial-page home-page">
-    <section class="home-hero">
-      <div class="hero-head">
-        <SectionTag text={copy.heroLabel} />
-        <h1>{copy.heroTitle}</h1>
-      </div>
-      <div class="hero-bottom">
-        <div>
-          <p class="hero-body">{copy.heroBody}</p>
-        </div>
-        <div class="hero-actions">
-          {
-            openWorkshop && (
-              <a class="ed-button" href={openWorkshop.stripeUrl} rel="noopener">
-                {copy.reserveCta} · {openWorkshop.priceLabel}<span aria-hidden="true">↗</span>
-              </a>
-            )
-          }
-          <a class:list={["ed-button", { "ed-button--outline": openWorkshop }]} href={programUrl}>
-            {copy.heroCta}<span aria-hidden="true">→</span>
+  <div class="home" id="top">
+    <header class="nav">
+      <a href={homeUrl} class="logo bb">RURALGPT</a>
+      <nav class="pill" aria-label={copy.navAria} id="home-nav">
+        {copy.nav.map((label, i) => (
+          <a href={i === 0 ? homeUrl : `#${navIds[i]}`} data-target={navIds[i]} class:list={[{ active: i === 0 }]}>
+            {label}
           </a>
-        </div>
+        ))}
+      </nav>
+      <div class="nav-right">
+        {alternatePath && (
+          <a href={alternatePath} class="lang" aria-label={copy.langAria}>{t("nav.lang_switcher")}</a>
+        )}
+        <a href={reserveUrl} class="btn btn-dark">{copy.navCta} ↗</a>
       </div>
-      <Image
-        class="hero-image"
-        src={heroPhoto}
-        alt={isGl
-          ? "Anceu Coliving entre montes e natureza en Galicia"
-          : "Anceu Coliving entre montes y naturaleza en Galicia"}
-        widths={[640, 960, 1280, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </section>
+    </header>
 
-    <section class="definition ed-section ed-section--white">
-      <div class="ed-container definition-grid">
-        <div>
-          <SectionTag text={copy.definitionTag} />
-          <p class="definition-copy">{copy.definition}</p>
-        </div>
-        <div class="principles">
-          {copy.principles.map((principle) => <p>{principle}</p>)}
-        </div>
+    <section class="wrap hero">
+      <div class="hero-text">
+        <p class="chip">{copy.heroLabel}</p>
+        <h1 class="bb">{copy.heroTitle} <span class="green">{copy.heroTitleGreen}</span></h1>
+        <p class="lead">{copy.heroBody}</p>
+        <div class="actions"><a href={reserveUrl} class="btn btn-gold btn-lg">{reserveLabel} ↗</a></div>
+        <p class="small">{copy.heroSmall}</p>
       </div>
-    </section>
-
-    <section class="ed-section workshops-teaser">
-      <div class="ed-container">
-        <SectionTag text={copy.workshopsTag} />
-        <h2 class="ed-heading">{copy.workshopsTitle}</h2>
-        <p class="ed-lead">{copy.workshopsIntro}</p>
-        <div class="teaser-grid">
-          {
-            getWorkshopsOpenFirst(campaign).map((workshop) => (
-              <a class="teaser-card" href={getWorkshopPath(locale, workshop)}>
-                <span class="teaser-number">{workshop.eyebrow}</span>
-                <span class="teaser-date">{workshop.dateShort}</span>
-                {workshop.kicker && <span class="teaser-number">{workshop.kicker}</span>}
-                <h3>{workshop.title}</h3>
-                <p>{workshop.hook}</p>
-                <strong>
-                  {workshop.closed ? campaign.closedLabel : workshop.priceLabel}
-                </strong>
-                <span class="teaser-more">{campaign.moreInfoLabel}</span>
-                <span class="teaser-arrow" aria-hidden="true">→</span>
-              </a>
-            ))
-          }
+      <div class="hero-photo">
+        <div class="circle">
+          <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 640px) 90vw, 440px" alt={copy.heroAlt} width="800" height="800" fetchpriority="high" />
+          <span class="shape s-diamond" aria-hidden="true"></span>
+          <span class="shape s-dot" aria-hidden="true"></span>
+          <span class="shape s-pill" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
-    <EditorialSplit tone="white">
-      <SectionTag text={copy.testimonialTag} />
-      <h2 class="ed-heading">{copy.testimonialTitle}</h2>
-      <blockquote>{copy.testimonial}</blockquote>
-      <p><strong>{copy.testimonialConclusion}</strong></p>
-      <a class="text-link" href={landingUrl}>{copy.workshopCta}<span aria-hidden="true">→</span></a>
-      <img
-        slot="media"
-        src="/images/talleres-otono-2026/sara-testimonial.webp"
-        srcset="/images/talleres-otono-2026/sara-testimonial-480.webp 480w, /images/talleres-otono-2026/sara-testimonial-800.webp 800w, /images/talleres-otono-2026/sara-testimonial-1200.webp 1200w"
-        sizes="(max-width: 800px) 100vw, 50vw"
-        alt={campaign.testimonial.imageAlt}
-        width="1200"
-        height="900"
-        loading="lazy"
-      />
-    </EditorialSplit>
-
-    <section class="ed-section ed-section--white tools-section">
-      <div class="ed-container">
-        <SectionTag text={copy.toolsTag} />
-        <div class="section-heading-grid">
-          <h2 class="ed-heading">{copy.toolsTitle}</h2>
-          <p class="ed-lead">{copy.toolsIntro}</p>
+    <section class="wrap stats">
+      {copy.stats.map(([n, suffix, label]) => (
+        <div class="stat">
+          <div class="bb num">{n}<span class="gold">{suffix}</span></div>
+          <p>{label}</p>
         </div>
-        <div class="tools-grid">
-          {
-            tools.map((tool) => (
-              <a class:list={{ featured: tool.featured }} href={tool.href} target="_blank" rel="noopener">
-                {tool.logo ? (
-                  <img src={tool.logo} alt="" width="30" height="30" loading="lazy" />
-                ) : (
-                  <strong class="tool-badge" aria-hidden="true">{tool.badge}</strong>
-                )}
-                <span aria-hidden="true">↗</span>
-                <h3>{tool.name}</h3>
-                <p>{tool.desc}</p>
-              </a>
-            ))
-          }
+      ))}
+    </section>
+
+    <section class="wrap results" id="resultados">
+      <div class="banner">
+        <div class="banner-text">
+          <h2 class="bb">{copy.resultsTitle} <span class="gold">{copy.resultsTitleAccent}</span></h2>
+          <p class="lead">{copy.resultsBody}</p>
+          <a href={resultsUrl} class="btn btn-white" rel={INSTAGRAM_URL ? "noopener" : undefined}>{copy.resultsCta} ↗</a>
         </div>
-        <p class="tools-note">{copy.toolsDataNote}</p>
+        <img class="banner-img" src={sara.src} srcset={sara.srcset} sizes="(max-width: 900px) 100vw, 560px" alt={copy.saraAlt} loading="lazy" width="800" height="600" />
+      </div>
+      <div class="grid g300">
+        {copy.stories.map(([who, text]) => (
+          <article class="card">
+            <p class="card-tag">{who}</p>
+            <p class="card-text">{text}</p>
+          </article>
+        ))}
+      </div>
+      <h3 class="bb sub">{copy.buildTitle}</h3>
+      <div class="grid g280">
+        {copy.builds.map(([title, text]) => (
+          <div class="card">
+            <div class="bb card-title">{title}</div>
+            <p class="card-body">{text}</p>
+          </div>
+        ))}
       </div>
     </section>
 
-    <section class="ed-section gpt-section">
-      <div class="ed-container">
-        <p class="gpt-intro">{copy.gptIntro}</p>
-        <div class="gpt-grid">
-          {
-            copy.gpt.map(([letter, title, body]) => (
-              <article>
-                <span>{letter}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))
-          }
+    <section class="band">
+      <div class="wrap-in">
+        <div class="why-head">
+          <h2 class="bb">{copy.whyTitle} <span class="green">{copy.whyTitleGreen}</span></h2>
+          <p class="why-intro">{copy.whyIntro}</p>
+        </div>
+        <Image src={aerialPhoto} alt={copy.aerialAlt} class="aerial" widths={[480, 800, 1200]} sizes="(max-width: 1248px) 100vw, 1200px" loading="lazy" />
+        <div class="grid g250">
+          {copy.why.map(([title, text]) => (
+            <div class="card card-white">
+              <h3>{title}</h3>
+              <p class="card-body sm">{text}</p>
+            </div>
+          ))}
+        </div>
+        <p class="bb why-close">{copy.whyClose} <span class="green">{copy.whyCloseGreen}</span>{copy.whyCloseRest}</p>
+      </div>
+    </section>
+
+    <section class="wrap prices" id="residencia">
+      <p class="label">{copy.resLabel}</p>
+      <h2 class="bb">{copy.resTitle} <span class="green">{copy.resTitleGreen}</span></h2>
+      <div class="grid g280 tiers">
+        {TIERS.map((tier, i) => (
+          <div class:list={["tier", { current: i === currentIndex, past: i < currentIndex }]}>
+            {i === currentIndex && <span class="badge">{copy.now}</span>}
+            <p class="tier-label">{copy.tiers[i]}</p>
+            <div class="bb tier-price">{tier.price}<span class="gold">€</span></div>
+            <p class="tier-label">{copy.vat}</p>
+          </div>
+        ))}
+      </div>
+      <div class="res-row">
+        <div class="facts">
+          <p class="facts-text">{copy.resText}</p>
+          <dl>
+            {copy.facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+          </dl>
+          <a href={reserveUrl} class="btn btn-gold btn-lg">{copy.resCta} ↗</a>
+        </div>
+        <img class="food" src={food.src} srcset={food.srcset} sizes="(max-width: 900px) 100vw, 360px" alt={copy.foodAlt} loading="lazy" width="800" height="600" />
+      </div>
+    </section>
+
+    <section class="band" id="equipo">
+      <div class="wrap-in">
+        <h2 class="bb narrow">{copy.teamTitle} <span class="green">{copy.teamTitleGreen}</span></h2>
+        <p class="team-intro">{copy.teamIntro}</p>
+        <div class="grid g300 team">
+          <img class="team-photo" src={team.src} srcset={team.srcset} sizes="(max-width: 900px) 100vw, 380px" alt={copy.teamPhotoAlt} loading="lazy" width="800" height="600" />
+          {copy.team.map(([name, role, text], i) => (
+            <div class="card card-white">
+              {i === 0 ? (
+                <div class="avatar bb" aria-hidden="true"><span>NM</span></div>
+              ) : (
+                <img class="avatar" src="/images/agus.png" alt="Agustín Jamardo" width="72" height="72" loading="lazy" />
+              )}
+              <h3 class="person">{name}</h3>
+              <p class="card-tag">{role}</p>
+              <p class="card-body">{text}</p>
+            </div>
+          ))}
+        </div>
+        <p class="small">{copy.teamSmall}</p>
+      </div>
+    </section>
+
+    <section class="wrap grid g320 duo" id="talleres">
+      <div class="card big">
+        <h2 class="bb">{copy.workshopsTitle}</h2>
+        <p class="card-body">{copy.workshopsBody}</p>
+        <button type="button" class="btn btn-dark" id="notify-btn">{copy.workshopsCta} ↗</button>
+        <p class="small">{copy.workshopsSmall}</p>
+      </div>
+      <div class="card big">
+        <h2 class="bb">{copy.dataTitle}</h2>
+        <p class="card-body">{copy.dataBody}</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap-faq">
+        <h2 class="bb">{copy.faqTitle}</h2>
+        <div class="faq">
+          {copy.faq.map(([q, a]) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
 
-    <section class="archive-band">
-      <div>
-        <SectionTag text={copy.archiveTag} />
-        <h2>{copy.archiveTitle}</h2>
+    <footer class="close">
+      <div class="wrap-in">
+        <h2 class="bb">{copy.closeTitle} <span class="gold">{copy.closeTitleAccent}</span></h2>
+        <p class="lead">{copy.closeBody}</p>
+        <a href={reserveUrl} class="btn btn-gold btn-lg">{reserveLabel} ↗</a>
+        <div class="foot">
+          <span class="bb foot-logo">RURALGPT</span>
+          <span class="foot-links">
+            <a href="mailto:hola@ruralgpt.gal">hola@ruralgpt.gal</a>
+            <a href={t("footer.legal_href")}>{t("footer.legal")}</a>
+            <a href={t("footer.privacidade_href")}>{t("footer.privacidade")}</a>
+          </span>
+        </div>
       </div>
-      <p>{copy.archiveBody}</p>
-      <a href={residenceUrl}>{copy.archiveCta}<span aria-hidden="true">→</span></a>
-    </section>
-
-    <CtaBand
-      title={copy.finalTitle}
-      body={copy.finalBody}
-      href={openWorkshop ? openWorkshop.stripeUrl : landingUrl}
-      label={openWorkshop ? `${copy.reserveCta} · ${openWorkshop.priceLabel}` : copy.heroCta}
-      external={!!openWorkshop}
-    />
-
-    <section class="ed-section ed-section--white contact-section">
-      <div class="contact-inner">
-        <h2>{copy.contactTitle}</h2>
-        <form
-          name={`contacto-home-${locale}`}
-          method="POST"
-          action={isGl ? "/grazas-contacto/" : "/es/gracias-contacto/"}
-          data-netlify="true"
-        >
-          <input type="hidden" name="form-name" value={`contacto-home-${locale}`} />
-          <label>
-            <span>{copy.name}</span>
-            <input type="text" name="nombre" autocomplete="name" required />
-          </label>
-          <label>
-            <span>{copy.email}</span>
-            <input type="email" name="email" autocomplete="email" required />
-          </label>
-          <label class="message-field">
-            <span>{copy.message}</span>
-            <textarea name="mensaje" rows="4" required></textarea>
-          </label>
-          <button class="ed-button" type="submit">{copy.send}</button>
-        </form>
-      </div>
-    </section>
+    </footer>
   </div>
 </Base>
 
 <style>
-  .home-hero {
-    background: var(--editorial-paper);
+  .home {
+    --ink: #141414;
+    --forest: #1f4d3a;
+    --mist: #e4ede6;
+    --mustard: #c99a2e;
+    --mustard-soft: #f4e9cc;
+    --grey: #f3f3f1;
+    --muted: #6b6b66;
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
   }
-
-  .hero-head {
-    padding: clamp(3.5rem, 8vw, 7rem) var(--editorial-pad) clamp(2rem, 5vw, 4rem);
-  }
-
-  .hero-head h1 {
-    max-width: 1200px;
-    margin: 0;
-    font-family: var(--editorial-display);
-    font-size: clamp(4rem, 11vw, 9rem);
+  :where(.home p) { margin: 0; font-size: inherit; }
+  :where(.home h1, .home h2, .home h3) { margin: 0; color: inherit; }
+  .home a { color: inherit; text-decoration: none; }
+  .bb {
+    font-family: "Bebas Neue", sans-serif;
     font-weight: 400;
-    line-height: 0.88;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.5px;
+    line-height: 0.92;
   }
+  .green { color: var(--forest); }
+  .gold { color: var(--mustard); }
+  .wrap { max-width: 1248px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .wrap-in { max-width: 1200px; margin: 0 auto; }
+  .band { background: var(--grey); padding: 70px 24px; }
+  .small { font-size: 14px; color: var(--muted); }
+  .lead { font-size: 19px; }
+  .grid { display: grid; gap: 20px; }
+  .g250 { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+  .g280 { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+  .g300 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+  .g320 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 
-
-  .hero-bottom {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 2rem;
-    padding: 1.5rem var(--editorial-pad) 2rem;
-    border-top: 1px solid var(--editorial-line);
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 22px;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.3;
+    transition: opacity 0.15s;
   }
+  .btn:hover { opacity: 0.85; }
+  .home a.btn-dark, .btn-dark { background: var(--ink); color: #fff; }
+  .home a.btn-gold { background: var(--mustard); color: var(--ink); }
+  .home a.btn-white { background: #fff; color: var(--ink); }
+  .btn-lg { padding: 16px 26px; font-size: 16px; }
 
-  .hero-actions {
+  /* Nav */
+  .nav {
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 22px 24px;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
-
-  .hero-bottom p {
-    max-width: 78ch;
-    margin: 0;
-    color: var(--editorial-muted);
-    font-size: 0.95rem;
-    line-height: 1.65;
-  }
-
-  .hero-bottom .hero-body {
-    max-width: 62ch;
-    color: var(--editorial-ink);
-    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .hero-image {
-    width: 100%;
-    height: clamp(340px, 54vw, 680px);
-    object-fit: cover;
-    filter: grayscale(100%);
-  }
-
-  .definition-grid,
-  .section-heading-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(3rem, 9vw, 9rem);
-  }
-
-  .definition-copy {
-    max-width: 55ch;
-    color: var(--editorial-muted);
-    font-size: 1.05rem;
-    line-height: 1.75;
-  }
-
-  .principles p {
-    margin: 0;
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--editorial-line);
-    color: var(--editorial-ink);
-    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-    font-weight: 650;
-  }
-
-  .principles p:last-child {
-    border-bottom: 1px solid var(--editorial-line);
-  }
-
-  .teaser-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 3rem;
-    border: 1px solid var(--editorial-line);
-    background: var(--editorial-line);
-    gap: 1px;
-  }
-
-  .teaser-card {
-    position: relative;
-    display: grid;
-    min-height: 420px;
-    align-content: start;
-    padding: clamp(1.5rem, 4vw, 3rem);
+  .logo { font-size: 34px; }
+  .pill {
+    display: flex;
+    gap: 4px;
     background: #fff;
-    color: var(--editorial-ink);
-    text-decoration: none;
-    transition: background-color 180ms ease, color 180ms ease;
+    border: 1px solid #e2e2de;
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    font-weight: 500;
   }
-
-  .teaser-card:hover {
-    background: var(--editorial-accent);
-    color: #fff;
-  }
-
-  .teaser-number,
-  .teaser-date {
-    font-size: 0.72rem;
-    font-weight: 750;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-
-  .teaser-date {
-    margin-top: clamp(3rem, 8vw, 7rem);
-    color: var(--editorial-accent);
-  }
-
-  .teaser-card:hover .teaser-date {
-    color: #cfe2d7;
-  }
-
-  .teaser-card h3 {
-    margin: 0.7rem 0;
-    color: inherit;
-    font-family: var(--editorial-display);
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: 0.005em;
-  }
-
-  .teaser-card p {
-    max-width: 36ch;
-    color: inherit;
-    line-height: 1.6;
-  }
-
-  .teaser-card > strong {
-    align-self: end;
-    margin-top: 2rem;
-    font-size: 1.3rem;
-  }
-
-  .teaser-more {
-    display: block;
-    margin-top: 1rem;
-    font-size: 0.74rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-transform: uppercase;
-  }
-
-  .teaser-arrow {
-    position: absolute;
-    right: 2rem;
-    bottom: 2rem;
-    font-size: 1.5rem;
-  }
-
-  blockquote {
-    margin: 0 0 1.5rem;
-    padding-left: 1.5rem;
-    border-left: 3px solid var(--editorial-accent);
-    font-size: clamp(1.15rem, 2vw, 1.4rem);
+  .pill a { padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+  .pill a:hover { background: var(--grey); }
+  .home .pill a.active { background: var(--forest); color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .lang {
+    border: 1px solid #d6d6d1;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 1.65;
-  }
-
-  :global(.editorial-split p) {
-    color: var(--editorial-muted);
-    line-height: 1.7;
-  }
-
-  .text-link {
-    display: inline-flex;
     min-height: 44px;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--editorial-accent);
-    font-weight: 750;
-  }
-
-  .section-heading-grid {
-    align-items: end;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-top: 3rem;
-    border-top: 1px solid var(--editorial-line);
-    border-left: 1px solid var(--editorial-line);
-  }
-
-  .tools-grid a {
-    position: relative;
-    min-height: 210px;
-    padding: 1.4rem;
-    border-right: 1px solid var(--editorial-line);
-    border-bottom: 1px solid var(--editorial-line);
-    color: var(--editorial-ink);
-    text-decoration: none;
-    transition: background-color 180ms ease;
-  }
-
-  .tools-grid a.featured {
-    grid-column: 1 / -1;
-    min-height: auto;
-    background: var(--editorial-soft);
-  }
-
-  .tool-badge {
     display: inline-flex;
-    width: 30px;
-    height: 30px;
     align-items: center;
-    justify-content: center;
-    background: var(--editorial-ink);
-    color: #fff;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
   }
 
-  .tools-note {
-    max-width: 78ch;
-    margin: 1.5rem 0 0;
-    padding-left: 1rem;
-    border-left: 4px solid var(--editorial-accent);
-    color: var(--editorial-ink);
-    font-weight: 650;
-    line-height: 1.6;
+  /* Hero */
+  .hero { padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .hero-text { flex: 1 1 520px; min-width: 0; }
+  .chip {
+    display: inline-block;
+    margin-bottom: 20px;
+    background: var(--grey);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forest);
   }
+  .home h1 { font-size: 92px; }
+  .hero .lead { margin-top: 26px; color: #3e3e3a; max-width: 560px; }
+  .actions { margin-top: 30px; }
+  .hero .small { margin-top: 14px; }
+  .hero-photo { flex: 1 1 400px; min-width: 0; display: flex; justify-content: center; }
+  .circle { position: relative; width: 440px; max-width: 100%; aspect-ratio: 1 / 1; }
+  .circle img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%;
+    border: 10px solid var(--mist); box-sizing: border-box;
+  }
+  .shape { position: absolute; display: block; }
+  .s-diamond { top: 2%; left: -4%; width: 62px; height: 62px; background: var(--mustard); transform: rotate(45deg); border-radius: 8px; }
+  .s-dot { bottom: 4%; left: 2%; width: 76px; height: 76px; background: var(--forest); border-radius: 50%; }
+  .s-pill { top: 12%; right: -6%; width: 120px; height: 44px; background: var(--ink); border-radius: 999px; }
 
-  .tools-grid a:hover {
-    background: var(--editorial-soft);
-  }
+  /* Stats */
+  .stats { padding-top: 10px; padding-bottom: 70px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .stat { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .num { font-size: 72px; }
+  .stat p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 
-  .tools-grid a > span {
-    position: absolute;
-    top: 1.4rem;
-    right: 1.4rem;
-    color: var(--editorial-muted);
-  }
+  /* Results */
+  .results { padding-bottom: 70px; }
+  .banner { background: var(--ink); color: #fff; border-radius: 26px; overflow: hidden; display: flex; flex-wrap: wrap; margin-bottom: 20px; }
+  .banner-text { flex: 1 1 520px; min-width: 0; padding: 56px 52px; }
+  .banner h2 { font-size: 64px; }
+  .banner .lead { margin-top: 22px; color: #e6e6e1; max-width: 540px; }
+  .banner .btn { margin-top: 30px; padding: 13px 22px; }
+  .banner-img { flex: 1 1 340px; min-width: 0; max-height: 440px; width: 100%; object-fit: cover; display: block; }
+  .card { background: var(--grey); border-radius: 22px; padding: 28px; }
+  .card-white { background: #fff; padding: 26px; }
+  .card-tag { font-size: 13px; font-weight: 600; color: var(--forest); }
+  .card-text { margin-top: 12px; font-size: 17px; }
+  .card-title { font-size: 30px; color: var(--forest); }
+  .card-body { margin-top: 10px; color: #3e3e3a; }
+  .card-body.sm { font-size: 15px; }
+  .card h3 { font-size: 18px; font-weight: 600; font-family: Inter, system-ui, sans-serif; letter-spacing: 0; line-height: 1.3; }
+  .sub { margin: 56px 0 18px !important; font-size: 40px; }
 
-  .tools-grid h3 {
-    margin: 2.5rem 0 0.4rem;
-    font-size: 1rem;
-  }
+  /* Why */
+  .why-head { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
+  .why-head h2 { flex: 1 1 520px; min-width: 0; font-size: 64px; }
+  .why-intro { flex: 1 1 360px; min-width: 0; font-size: 17px; color: #3e3e3a; }
+  .home :global(.aerial) { display: block; width: 100%; height: 300px; object-fit: cover; border-radius: 22px; margin: 40px 0 20px; }
+  .why-close { margin-top: 44px; font-size: 40px; text-align: center; }
 
-  .tools-grid p {
-    margin: 0;
-    color: var(--editorial-muted);
-    font-size: 0.84rem;
-    line-height: 1.55;
-  }
+  /* Prices */
+  .prices { padding-top: 70px; padding-bottom: 70px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--forest); }
+  .prices h2 { margin-top: 10px; font-size: 64px; max-width: 900px; }
+  .tiers { margin-top: 36px; align-items: end; }
+  .tier { background: var(--grey); border-radius: 22px; padding: 32px; position: relative; }
+  .tier-label { font-size: 14px; color: var(--muted); }
+  .tier-price { font-size: 64px; margin-top: 6px; color: var(--muted); }
+  .tier.current { background: var(--ink); color: #fff; }
+  .tier.current .tier-label { color: #cfcfc9; }
+  .tier.current .tier-price { font-size: 96px; color: #fff; }
+  .tier.past { opacity: 0.55; }
+  .badge { position: absolute; top: -14px; left: 28px; background: var(--mustard); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+  .res-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px; }
+  .facts { flex: 2 1 460px; min-width: 0; background: var(--mustard-soft); border-radius: 22px; padding: 30px; }
+  .facts-text { font-size: 17px; }
+  .facts dl { margin: 22px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; font-size: 15px; }
+  .facts dt { font-weight: 600; }
+  .facts dd { margin: 0; }
+  .facts .btn { margin-top: 26px; }
+  .food { flex: 1 1 260px; min-width: 0; width: 100%; height: 420px; object-fit: cover; border-radius: 22px; }
 
-  .gpt-intro {
-    max-width: 650px;
-    margin: 0 auto 4rem;
-    color: var(--editorial-muted);
-    font-size: 1.15rem;
-    line-height: 1.7;
-    text-align: center;
-  }
+  /* Team */
+  .narrow { max-width: 800px; font-size: 64px; }
+  .team-intro { margin-top: 18px; font-size: 17px; color: #3e3e3a; max-width: 680px; }
+  .team { margin-top: 36px; }
+  .team-photo { width: 100%; height: 100%; min-height: 340px; object-fit: cover; border-radius: 22px; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--mist); display: flex; align-items: center; justify-content: center; }
+  .avatar span { font-size: 32px; color: var(--forest); line-height: 1; }
+  .person { margin-top: 18px !important; font-size: 20px !important; }
+  .card-white .card-tag { margin-top: 4px; }
+  .band .small { margin-top: 22px; }
 
-  .gpt-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-  }
+  /* Workshops */
+  .duo { padding-top: 70px; padding-bottom: 70px; }
+  .big { padding: 32px; }
+  .big h2 { font-size: 40px; }
+  .big .card-body { margin-top: 12px; }
+  .big .btn { margin-top: 22px; }
+  .big .small { margin-top: 10px; }
 
-  .gpt-grid article {
-    text-align: center;
-  }
+  /* FAQ */
+  .wrap-faq { max-width: 900px; margin: 0 auto; }
+  .wrap-faq h2 { font-size: 64px; margin-bottom: 26px; }
+  .faq { display: flex; flex-direction: column; gap: 12px; }
+  details { background: #fff; border-radius: 18px; padding: 22px 26px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--forest); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 8px; color: #3e3e3a; }
 
-  .gpt-grid article > span {
-    color: var(--editorial-accent);
-    font-family: var(--editorial-display);
-    font-size: clamp(5rem, 10vw, 9rem);
-    line-height: 0.8;
-  }
+  /* Close */
+  .close { background: var(--ink); color: #fff; padding: 90px 24px 36px; }
+  .close h2 { font-size: 120px; max-width: 1100px; }
+  .close .lead { margin-top: 26px; color: #e6e6e1; max-width: 620px; }
+  .close .btn { margin-top: 32px; }
+  .foot { margin-top: 80px; padding-top: 22px; border-top: 1px solid #333; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #bdbdb7; }
+  .foot-logo { font-size: 26px; color: #fff; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .home .foot a { color: #bdbdb7; }
+  .home .foot a:hover { color: #fff; }
 
-  .gpt-grid h3 {
-    margin: 1rem 0 0.6rem;
-  }
-
-  .gpt-grid p {
-    color: var(--editorial-muted);
-    line-height: 1.6;
-  }
-
-  .archive-band {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr auto;
-    align-items: end;
-    gap: 2.5rem;
-    padding: clamp(3rem, 6vw, 5rem) var(--editorial-pad);
-    border-top: 1px solid var(--editorial-line);
-    background: var(--editorial-soft);
-  }
-
-  .archive-band h2 {
-    margin: 0;
-    font-family: var(--editorial-display);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    font-weight: 400;
-    letter-spacing: 0.005em;
-  }
-
-  .archive-band p {
-    margin: 0;
-    color: var(--editorial-muted);
-    line-height: 1.65;
-  }
-
-  .archive-band a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--editorial-ink);
-    font-size: 0.78rem;
-    font-weight: 750;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .contact-inner {
-    max-width: 800px;
-    margin-inline: auto;
-  }
-
-  .contact-inner h2 {
-    margin: 0 0 2rem;
-    font-family: var(--editorial-display);
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    font-weight: 400;
-    letter-spacing: 0.005em;
-  }
-
-  form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  label {
-    display: grid;
-    gap: 0.45rem;
-    color: var(--editorial-muted);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    padding: 0.85rem 0;
-    border: 0;
-    border-bottom: 1px solid var(--editorial-line);
-    border-radius: 0;
-    background: transparent;
-    color: var(--editorial-ink);
-    font: inherit;
-    font-size: 1rem;
-  }
-
-  .message-field {
-    grid-column: 1 / -1;
-  }
-
-  form button {
-    justify-self: start;
-  }
+  :global(html) { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 20px; }
 
   @media (max-width: 900px) {
-    .tools-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .archive-band {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
+    .home h1 { font-size: 72px; }
+    .close h2 { font-size: 84px; }
+    .banner-text { padding: 40px 28px; }
   }
-
-  @media (max-width: 760px) {
-    .hero-bottom,
-    .definition-grid,
-    .section-heading-grid,
-    .teaser-grid,
-    .gpt-grid,
-    form {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-bottom {
-      align-items: start;
-    }
-
-    .hero-actions {
-      flex-direction: column;
-    }
-
-    .hero-bottom .ed-button {
-      width: 100%;
-    }
-
-    .teaser-card {
-      min-height: 360px;
-    }
-
-    .tools-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .message-field {
-      grid-column: auto;
-    }
+  @media (max-width: 640px) {
+    .home h1 { font-size: 58px; }
+    .home h2.bb, .home .why-head h2, .home .prices h2, .home .narrow, .home .wrap-faq h2, .home .banner h2 { font-size: 46px; }
+    .close h2 { font-size: 56px; }
+    .big h2 { font-size: 36px; }
+    .sub, .why-close { font-size: 32px; }
+    .num { font-size: 60px; }
+    .tier.current .tier-price { font-size: 80px; }
+    .nav { padding: 16px 16px; }
+    .nav-right { margin-left: auto; }
+    .pill { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+    .pill::-webkit-scrollbar { display: none; }
+    .wrap, .band, .close { padding-left: 16px; padding-right: 16px; }
+    .banner-text { padding: 32px 22px; }
+    .hero .btn-lg, .close .btn-lg, .facts .btn-lg { display: block; text-align: center; }
+    .facts dl { grid-template-columns: 1fr; gap: 2px; }
+    .facts dd { margin-bottom: 10px; }
+    .shape.s-pill { right: -2%; width: 90px; height: 34px; }
+    .s-diamond { left: 0; }
   }
 </style>
+
+<script>
+  document.getElementById("notify-btn")?.addEventListener("click", () => {
+    (window as any).openNewsletter?.();
+  });
+
+  // Highlight the nav item for the section in view.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("#home-nav a"));
+  const setActive = (id: string) => {
+    links.forEach((a) => a.classList.toggle("active", a.dataset.target === id));
+  };
+  const ids = links.map((a) => a.dataset.target as string);
+  const targets = ids
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el));
+  if (targets.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.1, 0.5] },
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+</script>
