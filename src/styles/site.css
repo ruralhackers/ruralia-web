@@ -1,0 +1,110 @@
+/* Home look (Residencia 2027) for inner pages. Everything hangs from .look. */
+.look {
+  --ink: #141414;
+  --forest: #1f4d3a;
+  --mist: #e4ede6;
+  --mustard: #c99a2e;
+  --mustard-soft: #f4e9cc;
+  --grey: #f3f3f1;
+  --muted: #6b6b66;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+:where(.look p, .look h1, .look h2, .look h3) { margin: 0; font-size: inherit; color: inherit; }
+
+.look .bb {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  line-height: 0.92;
+}
+.look .green { color: var(--forest); }
+.look .gold { color: var(--mustard); }
+.look .wrap { max-width: 1248px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.look .section { padding-top: 70px; padding-bottom: 70px; }
+.look .band { background: var(--grey); padding: 70px 24px; }
+.look .wrap-in { max-width: 1200px; margin: 0 auto; }
+.look h1 { font-size: 92px; }
+.look h2 { font-size: 64px; }
+.look .lead { font-size: 19px; color: #3e3e3a; max-width: 680px; }
+
+.look .chip {
+  display: inline-block;
+  margin-bottom: 20px;
+  background: var(--grey);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.look .grid { display: grid; gap: 20px; }
+.look .g300 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.look .card { background: var(--grey); border-radius: 22px; padding: 28px; }
+.look .card-white { background: #fff; }
+.look .card-tag { font-size: 13px; font-weight: 600; color: var(--forest); }
+.look .card h3 {
+  margin-top: 8px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.look .card-body { margin-top: 10px; color: #3e3e3a; }
+
+.look .btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 16px 26px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.look .btn:hover { opacity: 0.85; }
+.look .btn-gold { background: var(--mustard); color: var(--ink); }
+
+.look .faq { display: flex; flex-direction: column; gap: 12px; }
+.look details { background: #fff; border-radius: 18px; padding: 22px 26px; }
+.look summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 17px;
+  list-style: none;
+}
+.look summary::-webkit-details-marker { display: none; }
+.look summary::after { content: "+"; color: var(--forest); font-size: 22px; line-height: 1; }
+.look details[open] summary::after { content: "–"; }
+.look details p { margin-top: 8px; color: #3e3e3a; }
+
+.look .close { background: var(--ink); color: #fff; padding: 70px 24px; }
+.look .close h2 { max-width: 900px; }
+.look .close .lead { margin-top: 22px; color: #e6e6e1; }
+.look .close .btn { margin-top: 30px; }
+
+.look :where(a, summary):focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .look h1 { font-size: 72px; }
+}
+
+@media (max-width: 640px) {
+  .look h1 { font-size: 58px; }
+  .look h2 { font-size: 46px; }
+  .look .wrap, .look .band, .look .close { padding-left: 16px; padding-right: 16px; }
+  .look .btn { display: block; text-align: center; }
+}
