@@ -23,3 +23,11 @@ test("Spanish confirmation alias redirects to the common bilingual route", async
   assert.match(config, /'\/es\/confirmacion-talleres\/?'/);
   assert.match(config, /destination:\s*'\/confirmacion-talleres\/'/);
 });
+
+test("confirmation page links to the 2027 residence, not to removed workshops", async () => {
+  const page = await read("pages/confirmacion-talleres.astro");
+
+  assert.match(page, /href="\/#residencia"/);
+  assert.match(page, /href="\/es\/#residencia"/);
+  assert.doesNotMatch(page, /talleres-otono/);
+});
