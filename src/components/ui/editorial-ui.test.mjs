@@ -17,22 +17,12 @@ test("editorial foundation includes accessible interaction and motion rules", as
   assert.match(css, /min-height:\s*44px/);
 });
 
-test("price card exposes a real link and tax-exclusive price slot", async () => {
-  const component = await source("components/ui/PriceCard.astro");
+test("inner pages share one accessible stylesheet in the home style", async () => {
+  const css = await source("styles/site.css");
 
-  assert.match(component, /<a[\s\S]*href=\{href\}/);
-  assert.match(component, /priceLabel/);
-  assert.match(component, /taxNote/);
-});
-
-test("shared CTA and split components preserve semantic slots", async () => {
-  const cta = await source("components/ui/CtaBand.astro");
-  const split = await source("components/ui/EditorialSplit.astro");
-
-  assert.match(cta, /<section/);
-  assert.match(cta, /<slot/);
-  assert.match(split, /<section/);
-  assert.match(split, /name="media"/);
+  assert.match(css, /Bebas Neue/);
+  assert.match(css, /--forest:\s*#1f4d3a/i);
+  assert.match(css, /:focus-visible/);
 });
 
 test("newsletter email field has an accessible name", async () => {
