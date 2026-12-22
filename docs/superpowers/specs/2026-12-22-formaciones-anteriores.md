@@ -28,7 +28,7 @@ Guía visual: la de `2026-12-21-home-residencia-2027.md` y lo ya hecho en `src/c
 ## 4. Portada
 - Tarjeta «Anceu × Rural Hackers» → título «Anceu Coliving y Rural Hackers», texto «Rural GPT es un producto respaldado por Anceu Coliving y Rural Hackers.» El mismo texto sustituye a `teamSmall`.
 - Equipo: Nacho con `/images/nacho.png`; añadir África (`/images/africa.jpg`, cargo y bio resumida de sobre-nosotros), Ana y Lucía. Sin foto: iniciales.
-  - Ana Lagún · Operaciones y logística · Rural Hackers — «Se encarga de la logística, las operaciones y la facilitación en Rural Hackers.»
+  - Ana Lagun · Operaciones y logística · Rural Hackers — «Se encarga de la logística, las operaciones y la facilitación en Rural Hackers.»
   - Lucía Fernández Abuchdid · Comunicación · Rural GPT — «Lleva la comunicación de Rural GPT.»
   - Los cinco también en sobre-nos/sobre-nosotros.
 - Iniciales y logo con `translate="no"`: el traductor del navegador convertía «NM» en «Nuevo Méjico».
