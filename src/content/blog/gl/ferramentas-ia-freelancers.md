@@ -183,6 +183,6 @@ O que marca a diferenza é:
 
 E se traballas con datos de clientes — nunha asesoría, nunha xestoría ou no departamento de administración dunha empresa — hai unha cuarta: **saber que ferramenta podes usar con eses datos sen meterte nun lío**.
 
-Iso é o que traballamos no taller **IA para Asesorías, Xestorías e Departamentos de Administración** da Rural GPT, o 28 de novembro en Anceu Coliving (Ponte Caldelas): IA aplicada ao día a día do despacho cumprindo o RGPD e a LOPDGDD, con modelos aloxados en Europa como Langdock, control de prazos e documentos, facturas de provedores, conciliacións e automatización de tarefas repetitivas. Unha xornada de 10:00 a 18:00, 15 prazas, comida incluída.
+Iso é o que podes traballar na **Residencia IA 2027** da Rural GPT, do 1 ao 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar a IA ás túas tarefas reais, con formación, aloxamento e todas as comidas incluídas. Se traballas con información de clientes, ensinámosche a facelo cumprindo o RXPD e a LOPDGDD. 12 prazas.
 
-[Ver o taller e reservar](/talleres/ia-asesorias-xestorias/) · [Todos os talleres de outono](/talleres-otono-2026/)
+[Ver a Residencia IA 2027](/#residencia) · [Formacións anteriores](/residencia-ia-galicia/)

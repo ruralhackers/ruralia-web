@@ -22,12 +22,18 @@ export default defineConfig({
     '/gracias/':           { status: 301, destination: '/es/gracias/' },
     '/gracias-contacto/':  { status: 301, destination: '/es/gracias-contacto/' },
     '/es/confirmacion-talleres/': { status: 302, destination: '/confirmacion-talleres/' },
-    // Índices de las landings individuales de talleres
-    '/talleres/': { status: 302, destination: '/talleres-otono-2026/' },
-    '/es/talleres/': { status: 302, destination: '/es/talleres-otono-2026/' },
-    // Antigua landing del taller de web (ahora taller de asesorías / datos sensibles)
-    '/es/talleres/web-producto-digital/': { status: 301, destination: '/es/talleres/ia-asesorias-gestorias/' },
-    '/talleres/web-producto-digital/': { status: 301, destination: '/talleres/ia-asesorias-xestorias/' },
+    // Talleres de otoño 2026 (ya celebrados) → formaciones anteriores.
+    // Cualquier otro slug lo cubre el comodín de netlify.toml.
+    '/talleres-otono-2026/': { status: 301, destination: '/residencia-ia-galicia/' },
+    '/talleres/': { status: 301, destination: '/residencia-ia-galicia/' },
+    '/talleres/ia-produtividade/': { status: 301, destination: '/residencia-ia-galicia/' },
+    '/talleres/ia-asesorias-xestorias/': { status: 301, destination: '/residencia-ia-galicia/' },
+    '/talleres/web-producto-digital/': { status: 301, destination: '/residencia-ia-galicia/' },
+    '/es/talleres-otono-2026/': { status: 301, destination: '/es/residencia-ia-galicia/' },
+    '/es/talleres/': { status: 301, destination: '/es/residencia-ia-galicia/' },
+    '/es/talleres/ia-productividad/': { status: 301, destination: '/es/residencia-ia-galicia/' },
+    '/es/talleres/ia-asesorias-gestorias/': { status: 301, destination: '/es/residencia-ia-galicia/' },
+    '/es/talleres/web-producto-digital/': { status: 301, destination: '/es/residencia-ia-galicia/' },
     // El gallego vive en la raíz
     '/gl/': { status: 301, destination: '/' },
     // robots.txt apunta a sitemap-index.xml; /sitemap.xml por compatibilidad
@@ -50,8 +56,6 @@ export default defineConfig({
         // ── GL pages ───────────────────────────────────────────────────
         if (url === '/') {
           item.priority = 1.0; item.changefreq = 'weekly';
-        } else if (url === '/talleres-otono-2026/' || url.startsWith('/talleres/')) {
-          item.priority = 0.9; item.changefreq = 'weekly';
         } else if (['/residencia-ia-galicia/', '/para-quen/'].includes(url)) {
           item.priority = 0.8; item.changefreq = 'weekly';
         } else if (url === '/blog/') {
@@ -63,8 +67,6 @@ export default defineConfig({
         }
         // ── ES pages ───────────────────────────────────────────────────
         else if (url === '/es/') {
-          item.priority = 0.9; item.changefreq = 'weekly';
-        } else if (url === '/es/talleres-otono-2026/' || url.startsWith('/es/talleres/')) {
           item.priority = 0.9; item.changefreq = 'weekly';
         } else if (['/es/residencia-ia-galicia/', '/es/para-quien/'].includes(url)) {
           item.priority = 0.8; item.changefreq = 'weekly';

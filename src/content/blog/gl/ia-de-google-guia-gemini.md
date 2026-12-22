@@ -137,6 +137,6 @@ En 15 minutos vas ter unha idea clara de se a IA de Google encaixa no teu fluxo 
 
 ---
 
-Se traballas nunha asesoría, nunha xestoría ou no departamento de administración dunha empresa, antes de abrir Gemini con documentos de clientes convén ter claro que podes subir e onde. No taller **IA para Asesorías, Xestorías e Departamentos de Administración** da Rural GPT (28 de novembro, Anceu Coliving) traballamos precisamente iso: usar a IA no día a día do despacho cumprindo o RGPD e a LOPDGDD, con modelos aloxados en Europa, control de prazos e documentos e automatización de tarefas repetitivas. De 10:00 a 18:00, 15 prazas, comida incluída.
+Se traballas nunha asesoría, nunha xestoría ou no departamento de administración dunha empresa, antes de abrir Gemini con documentos de clientes convén ter claro que podes subir e onde. Iso é o que podes traballar na **Residencia IA 2027** da Rural GPT, do 1 ao 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar a IA ás túas tarefas reais, con formación, aloxamento e todas as comidas incluídas. Se traballas con información de clientes, ensinámosche a facelo cumprindo o RXPD e a LOPDGDD. 12 prazas.
 
-[Ver o taller e reservar](/talleres/ia-asesorias-xestorias/) · [Todos os talleres de outono](/talleres-otono-2026/)
+[Ver a Residencia IA 2027](/#residencia) · [Formacións anteriores](/residencia-ia-galicia/)

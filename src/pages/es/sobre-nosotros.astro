@@ -1,5 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { getTeam } from "../../data/team";
+
+// Ana and Lucía have no long bio of their own on this page.
+const others = getTeam("es").slice(3);
 
 const schema = [
   {
@@ -32,7 +36,7 @@ const schema = [
 
 <Base
   title="Sobre nosotros — Rural Hackers x Anceu Coliving | Rural GPT"
-  description="Rural GPT es la formación presencial de IA de Rural Hackers y Anceu Coliving: talleres de un día con tus procesos reales en Ponte Caldelas, Galicia."
+  description="Rural GPT es la formación presencial de IA de Rural Hackers y Anceu Coliving: formaciones con tus procesos reales en Ponte Caldelas, Galicia."
   keywords={["Rural Hackers","Anceu Coliving","formación tech rural","equipo Rural GPT","coliving Galicia"]}
   schema={schema}
 >
@@ -41,7 +45,7 @@ const schema = [
       <h1>Sobre nosotros</h1>
 
       <h2>La historia</h2>
-      <p>Rural GPT nace de una idea sencilla: la IA se aprende mejor en una jornada presencial, con otras personas que tienen problemas parecidos a los tuyos, en un sitio tranquilo y resolviendo tareas reales de tu trabajo.</p>
+      <p>Rural GPT nace de una idea sencilla: la IA se aprende mejor en persona, con otras personas que tienen problemas parecidos a los tuyos, en un sitio tranquilo y resolviendo tareas reales de tu trabajo.</p>
       <p>Llevamos años organizando eventos de tecnología en el rural gallego con Rural Hackers. Hemos visto que, cuando juntas a profesionales con ganas de mejorar su forma de trabajar, buena conexión y un entorno que invita a concentrarse, salen cosas que funcionan. Rural GPT es la versión intensiva y centrada en IA de esa experiencia.</p>
 
       <h2>Rural Hackers</h2>
@@ -53,7 +57,7 @@ const schema = [
       <p><a href="https://anceu.com" target="_blank" rel="noopener">anceu.com</a></p>
 
       <h2>El equipo</h2>
-      <p>El equipo de formación de Rural GPT usa IA cada día en su propio trabajo. Enseñamos lo que nos funciona, con tareas reales y con criterio para elegir qué herramienta encaja en cada caso.</p>
+      <p>El equipo de Rural GPT usa IA cada día en su propio trabajo. Enseñamos lo que nos funciona, con tareas reales y con criterio para elegir qué herramienta encaja en cada caso.</p>
 
       <div class="team-grid">
         <div class="team-member">
@@ -74,11 +78,24 @@ const schema = [
           <p class="team-role">Cofundador de Rural Hackers · Director</p>
           <p>Experiencia internacional en proyectos entre Marruecos, Estonia y Singapur. Ha participado en más de 20 proyectos Erasmus+ y trabajó con la Unión Europea. Director de Noites Abertas, programa juvenil de Pontevedra. Cree en los talentos híbridos y en que la tecnología funciona mejor fuera de la ciudad.</p>
         </div>
+
+        {others.map((member) => (
+          <div class="team-member">
+            {member.photo ? (
+              <img src={member.photo} alt={member.name} class="team-photo" />
+            ) : (
+              <div class="team-photo initials" aria-hidden="true" translate="no">{member.initials}</div>
+            )}
+            <h3>{member.name}</h3>
+            <p class="team-role">{member.role}</p>
+            <p>{member.text}</p>
+          </div>
+        ))}
       </div>
 
       <div class="cta-block">
         <p>¿Quieres conocernos en persona?</p>
-        <a href="/es/talleres/ia-asesorias-gestorias/" class="btn btn-primary">Ven al taller del 28 de noviembre</a>
+        <a href="/es/#residencia" class="btn btn-primary">Ven a la Residencia IA 2027</a>
       </div>
     </div>
   </section>
@@ -94,6 +111,7 @@ const schema = [
   .team-grid { display: grid; gap: 2rem; margin-top: 1.5rem; }
   .team-member { padding: 1.5rem; background: var(--blanco-niebla); border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); }
   .team-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; filter: grayscale(100%); margin-bottom: 0.75rem; }
+  .initials { display: flex; align-items: center; justify-content: center; background: #e4ede6; color: #1f4d3a; font-weight: 600; font-size: 1.4rem; filter: none; }
   .team-member h3 { font-size: 1.2rem; margin: 0 0 0.25rem; }
   .team-role { font-size: 0.9rem !important; color: #888888 !important; font-weight: 500; margin-bottom: 0.75rem !important; }
   .team-member p:last-child { margin-bottom: 0; }

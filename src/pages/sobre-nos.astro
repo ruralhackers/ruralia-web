@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getTeam } from "../data/team";
+
+// Ana and Lucía have no long bio of their own on this page.
+const others = getTeam("gl").slice(3);
 
 const schema = [
   {
@@ -66,7 +70,7 @@ const schema = [
 
 <Base
   title="Sobre nós — Rural Hackers x Anceu Coliving | Rural GPT"
-  description="Rural GPT é a formación presencial de IA de Rural Hackers e Anceu Coliving: obradoiros dunha xornada cos teus procesos reais en Ponte Caldelas, Galicia."
+  description="Rural GPT é a formación presencial de IA de Rural Hackers e Anceu Coliving: formacións cos teus procesos reais en Ponte Caldelas, Galicia."
   keywords={[
     "Rural Hackers",
     "Anceu Coliving",
@@ -82,8 +86,8 @@ const schema = [
 
       <h2>A historia</h2>
       <p>
-        Rural GPT nace dunha idea sinxela: a IA apréndese mellor nunha xornada
-        presencial, con outras persoas que teñen problemas parecidos aos teus, nun
+        Rural GPT nace dunha idea sinxela: a IA apréndese mellor en persoa,
+        con outras persoas que teñen problemas parecidos aos teus, nun
         sitio tranquilo e resolvendo tarefas reais do teu traballo.
       </p>
       <p>
@@ -119,7 +123,7 @@ const schema = [
 
       <h2>O equipo</h2>
       <p>
-        O equipo de formación de Rural GPT usa IA cada día no seu propio
+        O equipo de Rural GPT usa IA cada día no seu propio
         traballo. Ensinamos o que nos funciona, con tarefas reais e con criterio
         para escoller que ferramenta encaixa en cada caso.
       </p>
@@ -171,13 +175,24 @@ const schema = [
             funciona mellor fóra da cidade.
           </p>
         </div>
+
+        {others.map((member) => (
+          <div class="team-member">
+            {member.photo ? (
+              <img src={member.photo} alt={member.name} class="team-photo" />
+            ) : (
+              <div class="team-photo initials" aria-hidden="true" translate="no">{member.initials}</div>
+            )}
+            <h3>{member.name}</h3>
+            <p class="team-role">{member.role}</p>
+            <p>{member.text}</p>
+          </div>
+        ))}
       </div>
 
       <div class="cta-block">
         <p>¿Queres coñecernos en persoa?</p>
-        <a href="/talleres/ia-asesorias-xestorias/" class="btn btn-primary"
-          >Ven ao obradoiro do 28 de novembro</a
-        >
+        <a href="/#residencia" class="btn btn-primary">Ven á Residencia IA 2027</a>
       </div>
     </div>
   </section>
@@ -228,6 +243,7 @@ const schema = [
     filter: grayscale(100%);
     margin-bottom: 0.75rem;
   }
+  .initials { display: flex; align-items: center; justify-content: center; background: #e4ede6; color: #1f4d3a; font-weight: 600; font-size: 1.4rem; filter: none; }
   .team-member h3 {
     font-size: 1.2rem;
     margin: 0 0 0.25rem;

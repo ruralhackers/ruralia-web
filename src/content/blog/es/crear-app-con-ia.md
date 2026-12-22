@@ -46,7 +46,7 @@ Cuando el prototipo se te quede pequeño y quieras un proyecto con archivos prop
 
 Si es tu primera vez, empieza por **Claude**: describe una herramienta pequeña y ve ajustándola. Usa **Claude Design** cuando el aspecto importe o tengas que enseñárselo a alguien. Y deja Cursor o Claude Code para cuando quieras convertir el prototipo en algo más serio.
 
-Y si trabajas en una asesoría, una gestoría o el departamento de administración de una empresa, y lo que buscas es aplicar la IA a tu trabajo diario con garantías de protección de datos, el [taller IA para Asesorías, Gestorías y Departamentos de Administración](/es/talleres/ia-asesorias-gestorias/) (28 de noviembre, Anceu) está pensado para ti.
+Y si lo que buscas es aplicar la IA a tu trabajo diario con gente al lado, la [Residencia IA 2027](/es/#residencia) (del 1 al 4 de abril, Anceu) está pensada para ti.
 
 ## Tutorial: tu primera herramienta con Claude
 
@@ -146,10 +146,8 @@ Con Claude, ese mismo proyecto en versión prototipo puedes tenerlo funcionando 
 
 No estamos diciendo que los desarrolladores vayan a desaparecer. Para aplicaciones complejas, con autenticación robusta, escala e integraciones avanzadas, seguirás necesitando a alguien que sepa. Pero las herramientas del día a día de tu negocio — las que antes no te podías permitir — ahora puedes hacerlas tú.
 
-## Los talleres presenciales de Rural GPT
+## La Residencia IA 2027
 
-Si trabajas en una asesoría, una gestoría o el departamento de administración de una empresa, el 28 de noviembre celebramos en Anceu Coliving (Ponte Caldelas) el taller **IA para Asesorías, Gestorías y Departamentos de Administración**: una jornada para integrar la IA en el día a día del despacho cumpliendo el RGPD y la LOPDGDD, con modelos alojados en Europa.
+Eso es lo que puedes trabajar en la **Residencia IA 2027** de Rural GPT, del 1 al 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar la IA a tus tareas reales, con formación, alojamiento y todas las comidas incluidas. Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD. 12 plazas.
 
-No es un taller de desarrollo de apps, pero sigue la misma filosofía: nada de teoría, trabajo práctico sobre tus procesos reales — control de plazos y documentos, facturas de proveedores, conciliaciones, tareas repetitivas — con alguien al lado que te resuelve las dudas en el momento. De 10:00 a 18:00, 15 plazas, comida incluida.
-
-[Ver el taller y reservar](/es/talleres/ia-asesorias-gestorias/) · [Todos los talleres de otoño](/es/talleres-otono-2026/)
+[Ver la Residencia IA 2027](/es/#residencia) · [Formaciones anteriores](/es/residencia-ia-galicia/)

@@ -13,7 +13,7 @@ Esta é unha guía orientada a profesionais: freelancers, programadores, markete
 
 Todo actualizado a 2026.
 
-Se prefires un formato presencial, bota unha ollada aos nosos [talleres de IA en Galicia](/talleres-otono-2026/). O próximo é **IA para Asesorías, Xestorías e Departamentos de Administración** (28 de novembro, Anceu), unha xornada intensiva para usar a IA con datos de clientes cumprindo o RGPD. Pero se queres empezar agora mesmo pola túa conta, segue lendo.
+Se prefires un formato presencial, bota unha ollada á [Residencia IA 2027](/#residencia), do 1 ao 4 de abril en Anceu. Pero se queres empezar agora mesmo pola túa conta, segue lendo.
 
 ## Que vas aprender
 
@@ -154,6 +154,6 @@ Tes agora unha base sólida para usar ChatGPT como un profesional. Pero hai unha
 
 E se traballas nunha asesoría, nunha xestoría ou no departamento de administración dunha empresa, hai unha pregunta que vai antes que calquera prompt: **que datos de clientes podes pegar en ChatGPT e cales non**.
 
-Diso vai o taller **IA para Asesorías, Xestorías e Departamentos de Administración** da Rural GPT, o 28 de novembro en Anceu Coliving (Ponte Caldelas): prompting aplicado ao traballo do despacho, modelos aloxados en Europa para cumprir o RGPD e a LOPDGDD, control de prazos e documentos, facturas de provedores, conciliacións e automatización de tarefas repetitivas. De 10:00 a 18:00, 15 prazas, comida incluída.
+Iso é o que podes traballar na **Residencia IA 2027** da Rural GPT, do 1 ao 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar a IA ás túas tarefas reais, con formación, aloxamento e todas as comidas incluídas. Se traballas con información de clientes, ensinámosche a facelo cumprindo o RXPD e a LOPDGDD. 12 prazas.
 
-[Ver o taller e reservar](/talleres/ia-asesorias-xestorias/) · [Todos os talleres de outono](/talleres-otono-2026/) · [Preguntas frecuentes](/faq/)
+[Ver a Residencia IA 2027](/#residencia) · [Formacións anteriores](/residencia-ia-galicia/) · [Preguntas frecuentes](/faq/)

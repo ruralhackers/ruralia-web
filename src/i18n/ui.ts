@@ -6,19 +6,18 @@
 export const ui = {
   gl: {
     // Header nav
-    'nav.talleres': 'Talleres',
-    'nav.residencia': 'Residencia IA',
+    'nav.residencia': 'Residencia 2027',
+    'nav.anteriores': 'Formacións anteriores',
     'nav.para_quen': 'Para quen',
     'nav.blog': 'Blog',
     'nav.faq': 'FAQ',
     'nav.sobre_nos': 'Quen somos',
-    'nav.cta': 'Reservar',
     'nav.open_menu': 'Abrir menú',
     'nav.lang_switcher': 'ES',
 
     // Nav hrefs (GL paths)
-    'nav.href.talleres': '/talleres-otono-2026/',
-    'nav.href.residencia': '/residencia-ia-galicia/',
+    'nav.href.residencia': '/#residencia',
+    'nav.href.anteriores': '/residencia-ia-galicia/',
     'nav.href.para_quen': '/para-quen/',
     'nav.href.blog': '/blog/',
     'nav.href.faq': '/faq/',
@@ -57,9 +56,9 @@ export const ui = {
     'blog.copy_link': 'Copiar ligazón',
     'blog.copied': 'Copiado',
     'blog.cta_text': '¿Gustouche este artigo?',
-    'blog.cta_link_text': 'Coñece os talleres de IA de Rural GPT',
-    'blog.cta_link_href': '/talleres-otono-2026/',
-    'blog.cta_suffix': ' — unha xornada práctica, un resultado real.',
+    'blog.cta_link_text': 'Coñece a Residencia IA 2027',
+    'blog.cta_link_href': '/#residencia',
+    'blog.cta_suffix': ' — do 1 ao 4 de abril de 2027 en Anceu.',
     'blog.related_heading': 'Artigos relacionados',
 
     // 404
@@ -88,19 +87,18 @@ export const ui = {
   },
   es: {
     // Header nav
-    'nav.talleres': 'Talleres',
-    'nav.residencia': 'Residencia IA',
+    'nav.residencia': 'Residencia 2027',
+    'nav.anteriores': 'Formaciones anteriores',
     'nav.para_quen': 'Para quién',
     'nav.blog': 'Blog',
     'nav.faq': 'FAQ',
     'nav.sobre_nos': 'Quiénes somos',
-    'nav.cta': 'Reservar',
     'nav.open_menu': 'Abrir menú',
     'nav.lang_switcher': 'GL',
 
     // Nav hrefs (ES paths)
-    'nav.href.talleres': '/es/talleres-otono-2026/',
-    'nav.href.residencia': '/es/residencia-ia-galicia/',
+    'nav.href.residencia': '/es/#residencia',
+    'nav.href.anteriores': '/es/residencia-ia-galicia/',
     'nav.href.para_quen': '/es/para-quien/',
     'nav.href.blog': '/es/blog/',
     'nav.href.faq': '/es/faq/',
@@ -139,9 +137,9 @@ export const ui = {
     'blog.copy_link': 'Copiar enlace',
     'blog.copied': 'Copiado',
     'blog.cta_text': '¿Te ha gustado este artículo?',
-    'blog.cta_link_text': 'Conoce los talleres de IA de Rural GPT',
-    'blog.cta_link_href': '/es/talleres-otono-2026/',
-    'blog.cta_suffix': ' — una jornada práctica, un resultado real.',
+    'blog.cta_link_text': 'Conoce la Residencia IA 2027',
+    'blog.cta_link_href': '/es/#residencia',
+    'blog.cta_suffix': ' — del 1 al 4 de abril de 2027 en Anceu.',
     'blog.related_heading': 'Artículos relacionados',
 
     // 404

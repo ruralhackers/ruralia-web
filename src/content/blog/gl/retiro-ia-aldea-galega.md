@@ -54,6 +54,6 @@ Para profesionais que se gañan a vida coa tecnoloxía: freelancers, webmasters,
 
 Non fai falta saber programar. Si fai falta ter ganas de cacharrear.
 
-A primeira edición da Residencia IA (xuño 2026) esgotou as 12 prazas. Agora mesmo, a próxima cita con reservas abertas é o taller dun día **IA para Asesorías, Xestorías e Departamentos de Administración** (28 de novembro, Anceu Coliving): pensado para despachos e equipos de administración que queren usar a IA cumprindo o RGPD.
+A primeira edición da Residencia IA (xuño 2026) esgotou as 12 prazas. A próxima é a **Residencia IA 2027**, do 1 ao 4 de abril de 2027 en Anceu Coliving, con 12 prazas.
 
-[Ver os talleres de outono](/talleres-otono-2026/) · [Consulta a edición anterior](/residencia-ia-galicia/)
+[Ver a Residencia IA 2027](/#residencia) · [Formacións anteriores](/residencia-ia-galicia/)

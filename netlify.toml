@@ -15,6 +15,17 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 
+# Talleres retirados: cualquier slug va a formaciones anteriores. Antes de la regla /es/*.
+[[redirects]]
+  from = "/talleres/*"
+  to = "/residencia-ia-galicia/"
+  status = 301
+
+[[redirects]]
+  from = "/es/talleres/*"
+  to = "/es/residencia-ia-galicia/"
+  status = 301
+
 # 404 en castellano para rutas /es/ (regla no forzada: solo se aplica si no existe el fichero)
 [[redirects]]
   from = "/es/*"
