@@ -96,14 +96,14 @@ test("the team is five people, with photos or untranslatable initials", async ()
   for (const name of ["Nacho Márquez", "Agustín Jamardo", "África Rodríguez", "Ana Lagun", "Lucía Fernández Abuchdid"]) {
     assert.match(team, new RegExp(name));
   }
-  for (const photo of ["nacho\\.png", "agus\\.png", "africa\\.jpg", "ana\\.webp"]) {
+  for (const photo of ["nacho\\.png", "agus\\.png", "africa\\.jpg", "ana\\.webp", "lucia\\.webp"]) {
     assert.match(team, new RegExp(`/images/${photo}`));
   }
   assert.doesNotMatch(team, /initials: "AL"/);
-  assert.match(team, /initials: "LF"/);
+  assert.doesNotMatch(team, /initials: "LF"/);
   assert.match(team, /Se encarga de la logística, las operaciones y la facilitación en Rural Hackers\./);
-  assert.match(team, /Lleva la comunicación de Rural GPT\./);
-  assert.match(team, /Leva a comunicación de Rural GPT\./);
+  assert.match(team, /Fundadora de A Rede: comunicación para proyectos culturales/);
+  assert.match(team, /Fundadora de A Rede: comunicación para proxectos culturais/);
   assert.match(home, /getTeam\(locale\)/);
   assert.match(home, /translate="no"[^>]*>\s*<span>\{member\.initials\}/);
   assert.match(home, /class="logo bb" translate="no"/);
@@ -122,11 +122,12 @@ test("pets are welcome: practical fact, FAQ and a responsive photo", async () =>
   assert.match(faq, /Puedes venir con tu mascota a la residencia\./);
   assert.match(faq, /Podes vir coa túa mascota á residencia\./);
   assert.match(home, /getResidenceFaq\(locale\)/);
-  assert.match(home, /\/images\/residencia\/mascotas-\$\{w\}\.webp/);
-  assert.match(home, /petAlt: "Perro tumbado en la hierba de Anceu"/);
-  assert.match(home, /petAlt: "Can deitado na herba de Anceu"/);
+  assert.match(home, /\/images\/residencia\/mascotas-sofa-\$\{w\}\.webp/);
+  assert.match(home, /petAlt: "Perro dormido en el sofá de Anceu Coliving"/);
+  assert.match(home, /petAlt: "Can durmido no sofá de Anceu Coliving"/);
   for (const w of [480, 800, 1200]) {
-    await readFile(new URL(`../public/images/residencia/mascotas-${w}.webp`, root));
+    await readFile(new URL(`../public/images/residencia/mascotas-sofa-${w}.webp`, root));
   }
   await readFile(new URL("../public/images/ana.webp", root));
+  await readFile(new URL("../public/images/lucia.webp", root));
 });

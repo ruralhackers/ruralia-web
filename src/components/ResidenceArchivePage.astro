@@ -10,14 +10,18 @@ interface Props {
 const { locale } = Astro.props;
 const isGl = locale === "gl";
 
-// Gallery, in order of appearance. Slots 3 and 4 will be replaced by the
-// "Residencia 2026" and "Laboratorio de innovación" photos when they arrive.
+// Gallery, in order of appearance. `dir` and `widths` override the defaults.
 const PHOTOS = [
   { name: "que-pagas", gl: "Participantes da residencia xogando ao «Twister: que pagas?»", es: "Participantes de la residencia jugando al «Twister: ¿qué pagas?»" },
   { name: "tareas-mierderas", gl: "Grupo traballando diante do muro de tarefas repetitivas", es: "Grupo trabajando delante del muro de tareas repetitivas" },
-  { name: "equipo", gl: "Presentación do equipo na sala de Anceu", es: "Presentación del equipo en la sala de Anceu" },
-  { name: "entorno-anceu", gl: "Comida en grupo no souto de Anceu", es: "Comida en grupo en el robledal de Anceu" },
-];
+  // 480 only: from 800 up, the participants' names on the notes are readable.
+  { name: "residencia-2026", dir: "residencia", widths: [480], gl: "Dúas participantes de costas lendo tarefas colgadas nun marco dourado", es: "Dos participantes de espaldas leyendo tareas colgadas en un marco dorado" },
+  { name: "laboratorio-innovacion", dir: "residencia", gl: "Grupo traballando con portátiles na sala de Anceu, xunto ao muro de tarefas", es: "Grupo trabajando con portátiles en la sala de Anceu, junto al muro de tareas" },
+].map(({ name, dir = "talleres-otono-2026", widths = [480, 800, 1200], ...alt }) => ({
+  ...alt,
+  src: `/images/${dir}/${name}-${widths.includes(800) ? 800 : widths[0]}.webp`,
+  srcset: widths.map((w) => `/images/${dir}/${name}-${w}.webp ${w}w`).join(", "),
+}));
 
 const es = {
   title: "Formaciones anteriores",
@@ -161,8 +165,8 @@ const schema = [
       <div class="gallery">
         {PHOTOS.map((photo, i) => (
           <img
-            src={`/images/talleres-otono-2026/${photo.name}-800.webp`}
-            srcset={[480, 800, 1200].map((w) => `/images/talleres-otono-2026/${photo.name}-${w}.webp ${w}w`).join(", ")}
+            src={photo.src}
+            srcset={photo.srcset}
             sizes="(max-width: 800px) 50vw, 300px"
             alt={photo[locale]}
             width="800"

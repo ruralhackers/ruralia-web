@@ -56,7 +56,7 @@ test("archive drops logistics, sales, prices and Stripe links", async () => {
   const page = await archive();
 
   assert.doesNotMatch(page, /accommodationFaq|Alojamiento y logística|Aloxamento e loxística/);
-  // Photos still live under /images/talleres-otono-2026/; page links must not.
+  // Some photos still live under /images/talleres-otono-2026/; page links must not.
   assert.doesNotMatch(page, /(?<!images)\/talleres/);
   assert.doesNotMatch(page, /€|price|buy\.stripe\.com|STRIPE/);
   assert.doesNotMatch(page, /editorial\.css|ui\/(SectionTag|EditorialSplit|CtaBand)/);
@@ -68,9 +68,17 @@ test("archive shows four photos from one array, in order", async () => {
   const photos = page.match(/const PHOTOS = \[([\s\S]*?)\];/)?.[1] ?? "";
 
   assert.deepEqual(
-    [...photos.matchAll(/name: "([a-z-]+)"/g)].map((m) => m[1]),
-    ["que-pagas", "tareas-mierderas", "equipo", "entorno-anceu"],
+    [...photos.matchAll(/name: "([a-z0-9-]+)"/g)].map((m) => m[1]),
+    ["que-pagas", "tareas-mierderas", "residencia-2026", "laboratorio-innovacion"],
   );
+  // Participants' names on the notes are readable from 800 up.
+  assert.match(photos, /name: "residencia-2026", dir: "residencia", widths: \[480\]/);
+  for (const file of ["residencia-2026-480", "laboratorio-innovacion-1200"]) {
+    await readFile(new URL(`../public/images/residencia/${file}.webp`, root));
+  }
+  for (const w of [800, 1200]) {
+    await assert.rejects(readFile(new URL(`../public/images/residencia/residencia-2026-${w}.webp`, root)));
+  }
 });
 
 test("archive closes on the 2027 residence and keeps its schema", async () => {
