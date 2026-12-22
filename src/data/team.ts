@@ -31,7 +31,7 @@ const team: Record<"gl" | "es", TeamMember[]> = {
       name: "Ana Lagun",
       role: "Operacións e loxística · Rural Hackers",
       text: "Encárgase da loxística, das operacións e da facilitación en Rural Hackers.",
-      initials: "AL",
+      photo: "/images/ana.webp",
     },
     {
       name: "Lucía Fernández Abuchdid",
@@ -63,7 +63,7 @@ const team: Record<"gl" | "es", TeamMember[]> = {
       name: "Ana Lagun",
       role: "Operaciones y logística · Rural Hackers",
       text: "Se encarga de la logística, las operaciones y la facilitación en Rural Hackers.",
-      initials: "AL",
+      photo: "/images/ana.webp",
     },
     {
       name: "Lucía Fernández Abuchdid",

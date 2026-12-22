@@ -2,8 +2,8 @@
 import Base from "../layouts/Base.astro";
 import { getTeam } from "../data/team";
 
-// Members without their own long bio on this page.
-const others = getTeam("gl").filter((member) => member.initials);
+// Ana and Lucía have no long bio of their own on this page.
+const others = getTeam("gl").slice(3);
 
 const schema = [
   {
@@ -178,7 +178,11 @@ const schema = [
 
         {others.map((member) => (
           <div class="team-member">
-            <div class="team-photo initials" aria-hidden="true" translate="no">{member.initials}</div>
+            {member.photo ? (
+              <img src={member.photo} alt={member.name} class="team-photo" />
+            ) : (
+              <div class="team-photo initials" aria-hidden="true" translate="no">{member.initials}</div>
+            )}
             <h3>{member.name}</h3>
             <p class="team-role">{member.role}</p>
             <p>{member.text}</p>

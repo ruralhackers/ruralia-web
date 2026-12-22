@@ -96,9 +96,11 @@ test("the team is five people, with photos or untranslatable initials", async ()
   for (const name of ["Nacho Márquez", "Agustín Jamardo", "África Rodríguez", "Ana Lagun", "Lucía Fernández Abuchdid"]) {
     assert.match(team, new RegExp(name));
   }
-  for (const photo of ["nacho\\.png", "agus\\.png", "africa\\.jpg"]) {
+  for (const photo of ["nacho\\.png", "agus\\.png", "africa\\.jpg", "ana\\.webp"]) {
     assert.match(team, new RegExp(`/images/${photo}`));
   }
+  assert.doesNotMatch(team, /initials: "AL"/);
+  assert.match(team, /initials: "LF"/);
   assert.match(team, /Se encarga de la logística, las operaciones y la facilitación en Rural Hackers\./);
   assert.match(team, /Lleva la comunicación de Rural GPT\./);
   assert.match(team, /Leva a comunicación de Rural GPT\./);
@@ -109,7 +111,7 @@ test("the team is five people, with photos or untranslatable initials", async ()
   assert.doesNotMatch(home, />NM</);
 });
 
-test("pets are welcome: practical fact, FAQ and a photo slot with no broken image", async () => {
+test("pets are welcome: practical fact, FAQ and a responsive photo", async () => {
   const [home, faq] = await Promise.all([
     read("components/HomePage.astro"),
     read("data/residence-faq.ts"),
@@ -120,6 +122,11 @@ test("pets are welcome: practical fact, FAQ and a photo slot with no broken imag
   assert.match(faq, /Puedes venir con tu mascota a la residencia\./);
   assert.match(faq, /Podes vir coa túa mascota á residencia\./);
   assert.match(home, /getResidenceFaq\(locale\)/);
-  assert.match(home, /const PET_PHOTO = ""/);
-  assert.match(home, /\{PET_PHOTO && /);
+  assert.match(home, /\/images\/residencia\/mascotas-\$\{w\}\.webp/);
+  assert.match(home, /petAlt: "Perro tumbado en la hierba de Anceu"/);
+  assert.match(home, /petAlt: "Can deitado na herba de Anceu"/);
+  for (const w of [480, 800, 1200]) {
+    await readFile(new URL(`../public/images/residencia/mascotas-${w}.webp`, root));
+  }
+  await readFile(new URL("../public/images/ana.webp", root));
 });
