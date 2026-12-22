@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/ui';
 import { getAlternateUrl } from '../i18n/routes';
+import { getNav } from '../i18n/nav';
 
 interface Props {
   /** Explicit other-locale URL; `null` hides the language switcher. */
@@ -12,113 +13,101 @@ const t = useTranslations(locale);
 const currentPath = Astro.url.pathname;
 const { alternateUrl } = Astro.props;
 const alternatePath = alternateUrl === undefined ? getAlternateUrl(currentPath, locale) : alternateUrl;
-
-const nav = [
-  { href: t('nav.href.talleres'), label: t('nav.talleres') },
-  { href: t('nav.href.para_quen'), label: t('nav.para_quen') },
-  { href: t('nav.href.blog'), label: t('nav.blog') },
-  { href: t('nav.href.faq'), label: t('nav.faq') },
-  { href: t('nav.href.sobre_nos'), label: t('nav.sobre_nos') },
-];
+const nav = getNav(t);
 ---
 
 <header class="header">
-  <a href={locale === 'gl' ? '/' : '/es/'} class="header-logo">
-    <img
-      src="/images/logo-ruralgpt.png"
-      alt="ruralGPT"
-      class="header-logo-img"
-    />
-  </a>
+  <a href={locale === 'gl' ? '/' : '/es/'} class="header-logo" translate="no">RURALGPT</a>
   <nav class="header-nav" id="header-nav">
     {
       nav.map(({ href, label }) => (
-        <a href={href} class:list={[{ active: currentPath === href }]}>
+        <a href={href} class:list={[{ active: currentPath === href }]} aria-current={currentPath === href ? 'page' : undefined}>
           {label}
         </a>
       ))
     }
   </nav>
-  <a href={t('nav.href.talleres')} class="header-cta">{t('nav.cta')}</a>
-  {alternatePath && (
-    <a href={alternatePath} class="header-lang" aria-label={`Cambiar a ${t('nav.lang_switcher')}`}>{t('nav.lang_switcher')}</a>
-  )}
-  <button
-    class="menu-toggle"
-    aria-label={t('nav.open_menu')}
-    aria-expanded="false"
-    aria-controls="header-nav"
-  >
-    <span></span>
-    <span></span>
-  </button>
+  <div class="header-right">
+    {alternatePath && (
+      <a href={alternatePath} class="header-lang" aria-label={`Cambiar a ${locale === 'es' ? 'gallego' : 'castelán'}`}>{t('nav.lang_switcher')}</a>
+    )}
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label={t('nav.open_menu')}
+      aria-expanded="false"
+      aria-controls="header-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
 </header>
 
 <style>
   .header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 100;
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 22px 24px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 2rem;
-    padding: 1.1rem clamp(1.5rem, 5vw, 4rem);
-    background: #ffffff;
-    border-bottom: 1px solid #e0e0e0;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: Inter, system-ui, sans-serif;
+  }
+  .header a {
+    color: #141414;
+    text-decoration: none;
+  }
+  .header a:focus-visible,
+  .menu-toggle:focus-visible {
+    outline: 3px solid #c99a2e;
+    outline-offset: 2px;
   }
   .header-logo {
-    text-decoration: none;
-    margin-right: auto;
-    flex-shrink: 0;
-    display: flex;
+    display: inline-flex;
     min-height: 44px;
     align-items: center;
-  }
-  .header-logo-img {
-    height: 32px;
-    width: auto;
-    display: block;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 34px;
+    letter-spacing: 0.5px;
+    line-height: 1;
   }
   .header-nav {
     display: flex;
-    align-items: center;
-    gap: 2rem;
+    gap: 4px;
+    background: #fff;
+    border: 1px solid #e2e2de;
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    font-weight: 500;
   }
   .header-nav a {
     display: inline-flex;
     min-width: 44px;
     min-height: 44px;
     align-items: center;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: #555555;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: color 0.15s;
+    justify-content: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
-  .header-nav a:hover,
-  .header-nav a.active {
-    color: #000000;
+  .header-nav a:hover {
+    background: #f3f3f1;
   }
-  .header-cta {
-    display: inline-flex;
-    min-height: 44px;
+  .header .header-nav a.active {
+    background: #1f4d3a;
+    color: #fff;
+  }
+  .header-right {
+    display: flex;
     align-items: center;
-    background: #000000;
-    color: #ffffff;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 0.55rem 1.25rem;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: opacity 0.15s;
-    flex-shrink: 0;
-  }
-  .header-cta:hover {
-    opacity: 0.75;
-    color: #ffffff;
+    gap: 10px;
   }
   .header-lang {
     display: inline-flex;
@@ -126,101 +115,83 @@ const nav = [
     min-height: 44px;
     align-items: center;
     justify-content: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #555;
-    text-decoration: none;
-    border: 1px solid #d0d0d0;
-    border-radius: 4px;
-    padding: 0.35rem 0.6rem;
-    transition: color 0.15s, border-color 0.15s;
-    flex-shrink: 0;
+    padding: 0 14px;
+    border: 1px solid #d6d6d1;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
   }
-  .header-lang:hover {
-    color: #000;
-    border-color: #000;
-  }
-
-  /* Mobile */
   .menu-toggle {
     display: none;
     width: 44px;
-    min-height: 44px;
-    align-items: center;
+    height: 44px;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 5px;
-    background: none;
-    border: none;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #d6d6d1;
+    border-radius: 999px;
     cursor: pointer;
-    padding: 4px;
-    flex-shrink: 0;
   }
   .menu-toggle span {
     display: block;
-    width: 22px;
+    width: 20px;
     height: 1.5px;
-    background: #000000;
-    transition: all 0.2s;
+    background: #141414;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1000px) {
+    .header {
+      padding: 16px;
+    }
     .menu-toggle {
       display: flex;
-    }
-    .header-cta {
-      display: none;
     }
     .header-nav {
       display: none;
       position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-bottom: 1px solid #e0e0e0;
+      top: calc(100% - 8px);
+      left: 16px;
+      right: 16px;
       flex-direction: column;
-      align-items: flex-start;
-      padding: 1rem clamp(1.5rem, 5vw, 4rem);
-      gap: 0;
-      z-index: 99;
+      border-radius: 22px;
+      padding: 8px;
+      font-size: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
     }
     .header-nav.open {
       display: flex;
     }
     .header-nav a {
-      padding: 0.75rem 0;
-      border-bottom: 1px solid #f0f0f0;
-      width: 100%;
-      font-size: 1rem;
-    }
-    .header-nav a:last-child {
-      border-bottom: none;
-    }
-    .header {
-      position: relative;
+      justify-content: flex-start;
     }
   }
 </style>
 
 <script>
-  const toggle = document.querySelector(".menu-toggle");
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const nav = document.getElementById("header-nav");
   if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("open", open);
+    };
     toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      nav.classList.toggle("open");
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
-    // Close on outside click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // Close on outside click or after picking an entry (anchors stay on the page)
     document.addEventListener("click", (e) => {
-      if (
-        !toggle.contains(e.target as Node) &&
-        !nav.contains(e.target as Node)
-      ) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+      const target = e.target as Node;
+      if (!toggle.contains(target) && (!nav.contains(target) || (target as Element).closest?.("a"))) {
+        setOpen(false);
       }
     });
   }

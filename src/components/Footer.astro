@@ -1,17 +1,12 @@
 ---
 import { useTranslations } from '../i18n/ui';
+import { getNav } from '../i18n/nav';
 
 const locale = Astro.currentLocale ?? 'gl';
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
 
-const links = [
-  { href: t('nav.href.talleres'), label: t('nav.talleres') },
-  { href: t('nav.href.para_quen'), label: t('nav.para_quen') },
-  { href: t('nav.href.blog'), label: t('nav.blog') },
-  { href: t('nav.href.faq'), label: t('nav.faq') },
-  { href: t('nav.href.sobre_nos'), label: t('nav.sobre_nos') },
-];
+const links = getNav(t);
 
 const legalLinks = [
   { href: t('footer.legal_href'), label: t('footer.legal') },
@@ -21,7 +16,7 @@ const legalLinks = [
 
 <footer class="footer">
   <div class="footer-top">
-    <a href={locale === 'gl' ? '/' : '/es/'} class="footer-logo">
+    <a href={locale === 'gl' ? '/' : '/es/'} class="footer-logo" translate="no">
       <img
         src="/images/logo-ruralgpt.png"
         alt="ruralGPT"
