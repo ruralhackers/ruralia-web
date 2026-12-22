@@ -1,154 +1,91 @@
 ---
 import Base from "../layouts/Base.astro";
-import {
-  getTalleresCampaign,
-  getTalleresPath,
-  getWorkshopPath,
-  type Locale,
-} from "../data/talleres-otono-2026";
-import "../styles/editorial.css";
-import SectionTag from "./ui/SectionTag.astro";
-import CtaBand from "./ui/CtaBand.astro";
+import { clientDataFaq, getResidenceFaq } from "../data/residence-faq";
+import "../styles/site.css";
 
 interface Props {
-  locale: Locale;
+  locale: "gl" | "es";
 }
 
 const { locale } = Astro.props;
 const isGl = locale === "gl";
-const campaign = getTalleresCampaign(locale);
-// CTA: ficha del taller con plazas abiertas (o el listado si no hay ninguno).
-const openWorkshop = campaign.workshops.find((workshop) => !workshop.closed);
-const landingUrl = openWorkshop ? getWorkshopPath(locale, openWorkshop) : getTalleresPath(locale);
+const faq = [...getResidenceFaq(locale), clientDataFaq[locale]];
+
+const copy = isGl
+  ? {
+      title: "Preguntas frecuentes",
+      seoTitle: "Preguntas frecuentes · Residencia IA 2027 | Rural GPT",
+      seoDescription:
+        "Nivel, material, prezo, mascotas, factura e datos: preguntas frecuentes sobre a Residencia IA 2027 de Rural GPT en Anceu.",
+      intro: "Todo o que convén saber sobre a Residencia IA do 1 ao 4 de abril de 2027.",
+      closeTitle: "Residencia IA 2027",
+      closeBody: "Do 1 ao 4 de abril de 2027 en Anceu Coliving. 12 prazas.",
+      cta: "Ver a Residencia IA 2027",
+    }
+  : {
+      title: "Preguntas frecuentes",
+      seoTitle: "Preguntas frecuentes · Residencia IA 2027 | Rural GPT",
+      seoDescription:
+        "Nivel, material, precio, mascotas, factura y datos: preguntas frecuentes sobre la Residencia IA 2027 de Rural GPT en Anceu.",
+      intro: "Todo lo que conviene saber sobre la Residencia IA del 1 al 4 de abril de 2027.",
+      closeTitle: "Residencia IA 2027",
+      closeBody: "Del 1 al 4 de abril de 2027 en Anceu Coliving. 12 plazas.",
+      cta: "Ver la Residencia IA 2027",
+    };
 
 const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: campaign.faq.map((item) => ({
+    mainEntity: faq.map(([question, answer]) => ({
       "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Inicio",
-        item: `https://ruralgpt.gal${isGl ? "/" : "/es/"}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: campaign.faqHeading,
-        item: `https://ruralgpt.gal${isGl ? "/faq/" : "/es/faq/"}`,
-      },
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `https://ruralgpt.gal${isGl ? "/" : "/es/"}` },
+      { "@type": "ListItem", position: 2, name: copy.title, item: `https://ruralgpt.gal${isGl ? "/faq/" : "/es/faq/"}` },
     ],
   },
 ];
 ---
 
-<Base
-  title={`${campaign.faqHeading} — Talleres Rural GPT`}
-  description={isGl
-    ? "Nivel, comida, aloxamento, resultados e condicións dos talleres sprint de IA de Rural GPT en Anceu."
-    : "Nivel, comida, alojamiento, resultados y condiciones de los talleres sprint de IA de Rural GPT en Anceu."}
-  schema={schema}
->
-  <div class="editorial-page">
-    <section class="faq-hero">
-      <div class="ed-container">
-        <SectionTag text={isGl ? "Rural GPT · Outono 2026" : "Rural GPT · Otoño 2026"} />
-        <h1>{campaign.faqHeading}</h1>
-        <p>
-          {isGl
-            ? "Todo o que necesitas saber antes de reservar o taller do 28 de novembro."
-            : "Todo lo que necesitas saber antes de reservar el taller del 28 de noviembre."}
-        </p>
+<Base title={copy.seoTitle} description={copy.seoDescription} schema={schema}>
+  <div class="look">
+    <section class="wrap hero">
+      <p class="chip">Residencia IA · 1–4 abril 2027</p>
+      <h1 class="bb">{copy.title}</h1>
+      <p class="lead">{copy.intro}</p>
+    </section>
+    <section class="band">
+      <div class="faq">
+        {faq.map(([question, answer], i) => (
+          <details open={i === 0}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
-    <section class="ed-section ed-section--white">
-      <div class="faq-list">
-        {
-          campaign.faq.map((item, index) => (
-            <details open={index === 0}>
-              <summary>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {item.question}
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))
-        }
+    <section class="close">
+      <div class="wrap-in">
+        <h2 class="bb">{copy.closeTitle}</h2>
+        <p class="lead">{copy.closeBody}</p>
+        <a class="btn btn-gold" href={isGl ? "/#residencia" : "/es/#residencia"}>{copy.cta} ↗</a>
       </div>
     </section>
-    <CtaBand
-      title={campaign.finalCta.title}
-      body={campaign.finalCta.body}
-      href={landingUrl}
-      label={campaign.hero.cta}
-    />
   </div>
 </Base>
 
 <style>
-  .faq-hero {
-    padding: clamp(4rem, 9vw, 8rem) var(--editorial-pad);
-    background: var(--editorial-paper);
-  }
-
-  .faq-hero h1 {
-    margin: 0;
-    font-family: var(--editorial-display);
-    font-size: clamp(4rem, 11vw, 9rem);
-    font-weight: 400;
-    line-height: 0.9;
-    letter-spacing: 0.005em;
-  }
-
-  .faq-hero p {
-    max-width: 60ch;
-    margin: 2rem 0 0;
-    color: var(--editorial-muted);
-    font-size: 1.15rem;
-  }
-
-  .faq-list {
-    width: min(100%, 900px);
-    margin-inline: auto;
-    border-top: 1px solid var(--editorial-line);
-  }
-
-  details {
-    border-bottom: 1px solid var(--editorial-line);
-  }
-
-  summary {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    gap: 1rem;
-    min-height: 72px;
-    align-items: center;
-    padding: 1.1rem 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  summary span {
-    color: var(--editorial-accent);
-    font-size: 0.72rem;
-  }
-
-  details p {
-    max-width: 68ch;
-    margin: 0;
-    padding: 0 0 1.7rem 3rem;
-    color: var(--editorial-muted);
-    line-height: 1.75;
+  .look .hero { padding-top: 56px; padding-bottom: 56px; }
+  .hero .lead { margin-top: 26px; }
+  .look .faq { max-width: 900px; margin: 0 auto; }
+  @media (max-width: 640px) {
+    .look .hero { padding-top: 36px; padding-bottom: 40px; }
   }
 </style>
