@@ -138,7 +138,7 @@ O programa **Kit Digital** do Goberno de España inclúe partidas para dixitaliz
 
 Un profesional tech que gaña 40.000 euros ao ano podería gañar 60.000+ con skills de IA (a prima salarial documentada é do 56% segundo PwC). A diferenza é de **20.000 euros ao ano**.
 
-Unha formación de 442-797 euros que che dá esas habilidades non é un gasto. É un investimento cun retorno potencial de 20x no primeiro ano.
+Unha formación que che dá esas habilidades non é un gasto. É un investimento.
 
 ## Formación intensiva vs. formación bonificada: que funciona mellor
 
