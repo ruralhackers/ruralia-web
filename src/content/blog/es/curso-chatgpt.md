@@ -269,7 +269,7 @@ No recomiendo ChatGPT Enterprise para la mayoría de pymes y freelancers: el cos
 
 ## Errores comunes al usar ChatGPT
 
-Después de haber formado a cientos de profesionales en nuestros [formaciones de IA](/es/residencia-ia-galicia/), estos son los errores que vemos una y otra vez:
+Después de haber formado a cientos de profesionales en nuestras [formaciones de IA](/es/residencia-ia-galicia/), estos son los errores que vemos una y otra vez:
 
 ### 1. Prompts vagos
 
