@@ -89,7 +89,7 @@
 .look details p { margin-top: 8px; color: #3e3e3a; }
 
 .look .close { background: var(--ink); color: #fff; padding: 70px 24px; }
-.look .close h2 { max-width: 900px; }
+.look .close h2 { max-width: 900px; color: #fff; }
 .look .close .lead { margin-top: 22px; color: #e6e6e1; }
 .look .close .btn { margin-top: 30px; }
 
