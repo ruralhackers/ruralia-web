@@ -217,6 +217,6 @@ Con la IA pasa lo mismo. Y la diferencia en productividad entre alguien que usa 
 
 Si trabajas en una asesoría, en una gestoría o en el departamento de administración de una empresa, la pregunta no es solo cuál de las tres es mejor: es **dónde acaban los datos de tus clientes** cuando los pegas en un chat.
 
-De eso va el taller **IA para Asesorías, Gestorías y Departamentos de Administración** de Rural GPT: una jornada presencial el 28 de noviembre en Anceu Coliving (Ponte Caldelas) para usar la IA en el día a día del despacho cumpliendo el RGPD y la LOPDGDD, con modelos alojados en Europa. Control de plazos y documentos, facturas de proveedores, conciliaciones y tareas repetitivas. De 10:00 a 18:00, 15 plazas, comida incluida.
+Eso es lo que puedes trabajar en la **Residencia IA 2027** de Rural GPT, del 1 al 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar la IA a tus tareas reales, con formación, alojamiento y todas las comidas incluidas. Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD. 12 plazas.
 
-[Ver el taller y reservar](/es/talleres/ia-asesorias-gestorias/) · [Todos los talleres de otoño](/es/talleres-otono-2026/)
+[Ver la Residencia IA 2027](/es/#residencia) · [Formaciones anteriores](/es/residencia-ia-galicia/)

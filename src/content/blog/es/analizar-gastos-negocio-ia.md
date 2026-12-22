@@ -99,6 +99,6 @@ Lo que hemos hecho aquí con facturas lo puedes hacer tú con los documentos de 
 
 Ahora bien: estas eran las facturas de nuestro propio negocio. Si trabajas en una asesoría, una gestoría o el departamento de administración de una empresa, las facturas son de tus clientes o de tus proveedores, y ahí entran en juego el RGPD y la LOPDGDD: qué herramienta usas, dónde se procesan los datos y quién tiene acceso.
 
-Eso es lo que trabajamos en el taller **IA para Asesorías, Gestorías y Departamentos de Administración** de Rural GPT, el 28 de noviembre en Anceu Coliving (Ponte Caldelas): facturas de proveedores, conciliaciones, control de plazos y documentos y automatización de tareas repetitivas, con modelos alojados en Europa. De 10:00 a 18:00, 15 plazas, comida incluida.
+Eso es lo que puedes trabajar en la **Residencia IA 2027** de Rural GPT, del 1 al 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar la IA a tus tareas reales, con formación, alojamiento y todas las comidas incluidas. Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD. 12 plazas.
 
-[Ver el taller y reservar](/es/talleres/ia-asesorias-gestorias/) · [Todos los talleres de otoño](/es/talleres-otono-2026/)
+[Ver la Residencia IA 2027](/es/#residencia) · [Formaciones anteriores](/es/residencia-ia-galicia/)

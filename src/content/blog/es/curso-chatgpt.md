@@ -24,7 +24,7 @@ Esta guía cubre todo lo que necesitas para pasar de "uso ChatGPT de vez en cuan
 - **Errores comunes** que cometen incluso los usuarios avanzados
 - **Alternativas a ChatGPT** y cuándo tiene sentido usar cada una
 
-Si prefieres un formato presencial, echa un vistazo a nuestros [talleres de IA en Galicia](/es/talleres-otono-2026/). El próximo es **IA para Asesorías, Gestorías y Departamentos de Administración** (28 de noviembre, Anceu), una jornada intensiva para usar la IA con datos de clientes cumpliendo el RGPD. Pero si quieres empezar ahora mismo por tu cuenta, sigue leyendo.
+Si prefieres un formato presencial, echa un vistazo a la [Residencia IA 2027](/es/#residencia), del 1 al 4 de abril en Anceu. Pero si quieres empezar ahora mismo por tu cuenta, sigue leyendo.
 
 ## ChatGPT en 2026: qué ha cambiado
 
@@ -269,7 +269,7 @@ No recomiendo ChatGPT Enterprise para la mayoría de pymes y freelancers: el cos
 
 ## Errores comunes al usar ChatGPT
 
-Después de haber formado a cientos de profesionales en nuestros [talleres de IA](/es/talleres-otono-2026/), estos son los errores que vemos una y otra vez:
+Después de haber formado a cientos de profesionales en nuestros [formaciones de IA](/es/residencia-ia-galicia/), estos son los errores que vemos una y otra vez:
 
 ### 1. Prompts vagos
 
@@ -342,6 +342,6 @@ Si has llegado hasta aquí, ya sabes más sobre ChatGPT que el 90% de profesiona
 
 Y si trabajas en una asesoría, una gestoría o el departamento de administración de una empresa, hay una pregunta que va antes que cualquier prompt: **qué datos de clientes puedes pegar en ChatGPT y cuáles no**.
 
-De eso va el taller **IA para Asesorías, Gestorías y Departamentos de Administración** de Rural GPT, el 28 de noviembre en Anceu Coliving (Ponte Caldelas): prompting aplicado al trabajo del despacho, modelos alojados en Europa para cumplir el RGPD y la LOPDGDD, control de plazos y documentos, facturas de proveedores, conciliaciones y automatización de tareas repetitivas. De 10:00 a 18:00, 15 plazas, comida incluida.
+Eso es lo que puedes trabajar en la **Residencia IA 2027** de Rural GPT, del 1 al 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar la IA a tus tareas reales, con formación, alojamiento y todas las comidas incluidas. Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD. 12 plazas.
 
-[Ver el taller y reservar](/es/talleres/ia-asesorias-gestorias/) · [Todos los talleres de otoño](/es/talleres-otono-2026/) · [Preguntas frecuentes](/es/faq/)
+[Ver la Residencia IA 2027](/es/#residencia) · [Formaciones anteriores](/es/residencia-ia-galicia/) · [Preguntas frecuentes](/es/faq/)

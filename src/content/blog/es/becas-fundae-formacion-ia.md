@@ -171,6 +171,6 @@ Lo que cuesta 0 euros pero no cambias nada es más caro que lo que cuesta 800 eu
 
 ## Lo que hacemos en Rural GPT
 
-Nuestra Residencia de IA de 3 días (edición junio 2026, agotada) no era bonificable vía FUNDAE — fue una decisión consciente. Ahora mismo tenemos abierta la reserva del taller de un día **IA para Asesorías, Gestorías y Departamentos de Administración**, el 28 de noviembre en Anceu Coliving (Ponte Caldelas): cómo usar la IA en el despacho cumpliendo el RGPD y la LOPDGDD, con modelos alojados en Europa, control de plazos y documentos y automatización de tareas repetitivas. De 10:00 a 18:00, 199 € + IVA, 15 plazas, comida incluida.
+Nuestra Residencia de IA de 3 días (edición junio 2026, agotada) no era bonificable vía FUNDAE — fue una decisión consciente. La próxima es la **Residencia IA 2027**, del 1 al 4 de abril en Anceu Coliving (Ponte Caldelas), con formación, alojamiento y todas las comidas incluidas. 12 plazas.
 
-[Ver el taller y reservar](/es/talleres/ia-asesorias-gestorias/) · [Todos los talleres de otoño](/es/talleres-otono-2026/) · [Consulta la edición anterior de la residencia](/es/residencia-ia-galicia/) · [Preguntas frecuentes](/es/faq/)
+[Ver la Residencia IA 2027](/es/#residencia) · [Formaciones anteriores](/es/residencia-ia-galicia/) · [Preguntas frecuentes](/es/faq/)

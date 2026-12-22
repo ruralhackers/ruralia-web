@@ -191,8 +191,8 @@ Antes de que te lances a automatizar todo lo que se mueva, un par de avisos basa
 
 Flujos como el de extracción de facturas son oro en una asesoría, una gestoría o el departamento de administración de una empresa. Pero ahí hay un matiz que un freelancer puede pasar por alto: cada documento que atraviesa el flujo lleva datos de clientes, y eso obliga a pensar en qué modelo de IA usas, dónde se procesan los datos y qué dice el RGPD.
 
-De eso va el taller **IA para Asesorías, Gestorías y Departamentos de Administración** de Rural GPT, el 28 de noviembre en Anceu Coliving (Ponte Caldelas): automatizar tareas repetitivas, facturas de proveedores, conciliaciones y control de plazos y documentos cumpliendo el RGPD y la LOPDGDD, con modelos alojados en Europa. De 10:00 a 18:00, 15 plazas, comida incluida.
+Eso es lo que puedes trabajar en la **Residencia IA 2027** de Rural GPT, del 1 al 4 de abril de 2027 en Anceu Coliving (Ponte Caldelas): tres días para aplicar la IA a tus tareas reales, con formación, alojamiento y todas las comidas incluidas. Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD. 12 plazas.
 
 Si tu caso no es una asesoría, los flujos de este artículo funcionan igual: empieza por lo que más tiempo te quita. Y si quieres ir un paso más allá, mira cómo [crear tus propias herramientas con IA](/es/blog/crear-app-con-ia/) o qué [herramientas de IA](/es/blog/herramientas-ia-freelancers/) encajan en tu trabajo.
 
-[Ver el taller y reservar](/es/talleres/ia-asesorias-gestorias/) · [Todos los talleres de otoño](/es/talleres-otono-2026/)
+[Ver la Residencia IA 2027](/es/#residencia) · [Formaciones anteriores](/es/residencia-ia-galicia/)
