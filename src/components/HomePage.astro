@@ -4,6 +4,8 @@ import aerialPhoto from "../assets/images/ruralia-1.jpg";
 import Base from "../layouts/Base.astro";
 import { getAlternateUrl } from "../i18n/routes";
 import { useTranslations } from "../i18n/ui";
+import { getResidenceFaq } from "../data/residence-faq";
+import { getTeam } from "../data/team";
 
 interface Props {
   locale: "gl" | "es";
@@ -17,6 +19,8 @@ const t = useTranslations(locale);
 const RESIDENCE_STRIPE_URL = "";
 // Rural GPT Instagram. Empty until we have it: falls back to the June residence page.
 const INSTAGRAM_URL = "";
+// Pet-friendly photo (path under /images/). Empty until it arrives: nothing is rendered.
+const PET_PHOTO = "";
 
 // Price tiers. `until` is the last day (inclusive) of each tier, as ISO date.
 const TIERS = [
@@ -105,7 +109,7 @@ const es = {
     ["Tiempo para asimilar", "Entre sesión y sesión hay espacio para aplicar lo visto a tus tareas reales y volver al grupo con dudas de verdad."],
     ["Pensar con asistentes virtuales", "Trabajamos cómo plantear un problema, qué le pides a la IA y qué decides tú, y buena parte se hace hablando, paseando y con papel."],
     ["Una red que sigue después", "Compartes casa, mesa y proyectos con profesionales de sectores distintos, y el grupo sigue activo cuando termina la residencia."],
-    ["Anceu × Rural Hackers", "Un coliving en plena aldea pensado para trabajar y convivir, con el respaldo de Rural Hackers."],
+    ["Anceu Coliving y Rural Hackers", "Rural GPT es un producto respaldado por Anceu Coliving y Rural Hackers."],
   ],
   whyClose: "Formación de calidad,",
   whyCloseGreen: "sin magia ni humo",
@@ -127,19 +131,17 @@ const es = {
     ["Plazas", "12"],
     ["Dónde", "Anceu Coliving"],
     ["Incluye", "Formación, alojamiento y todas las comidas"],
+    ["Mascotas", "Puedes venir con tu mascota"],
   ],
   resCta: `Reserva tu plaza a ${currentPrice} €`,
   foodAlt: "Paella en la terraza de Anceu durante la residencia",
+  petAlt: "Mascota en Anceu",
   teamTitle: "Formación de profesionales",
   teamTitleGreen: "que usan la IA cada día",
   teamIntro:
     "La IA cambia cada pocas semanas, así que revisamos el temario antes de cada edición y enseñamos lo que se usa en el momento de la formación.",
   teamPhotoAlt: "Sesión de la residencia en la sala de Anceu",
-  team: [
-    ["Nacho Márquez", "Cofundador de Rural Hackers", "Formador con muchos años de experiencia y un trabajo práctico intenso en IA. Explica desde la aplicación real y adapta cada sesión al nivel de quien tiene delante."],
-    ["Agustín Jamardo", "Anceu Coliving · Rural Hackers", "Ingeniero de software especializado en back-end. Fundó Anceu Coliving en 2020, es cofundador de Rural Hackers y lleva más de doce años trabajando en remoto y construyendo herramientas con IA."],
-  ],
-  teamSmall: "Rural GPT es una iniciativa de Rural Hackers y Anceu Coliving.",
+  teamSmall: "Rural GPT es un producto respaldado por Anceu Coliving y Rural Hackers.",
   workshopsTitle: "Talleres de un día",
   workshopsBody:
     "Jornadas presenciales en Anceu sobre un tema concreto, con grupo reducido y comida incluida.",
@@ -149,13 +151,6 @@ const es = {
   dataBody:
     "Si trabajas con información de clientes, te enseñamos a hacerlo cumpliendo el RGPD y la LOPDGDD, con herramientas con garantías de confidencialidad y modelos alojados en la UE, como Langdock.",
   faqTitle: "Preguntas frecuentes",
-  faq: [
-    ["¿Necesito conocimientos técnicos?", "Las formaciones están pensadas para profesionales sin perfil técnico y partimos de tus tareas reales."],
-    ["¿Qué tengo que llevar?", "Tu portátil y una lista de las tareas que más tiempo te quitan."],
-    ["¿Qué incluye el precio?", "Todos los paquetes incluyen la formación, el alojamiento en Anceu Coliving y todas las comidas."],
-    ["¿Puedo facturarlo a mi empresa?", "Sí. Te hacemos factura a nombre de tu empresa."],
-    ["¿Qué pasa después?", "El grupo sigue activo para resolver dudas y mantener el contacto con el resto de participantes."],
-  ],
   closeTitle: "Del 1 al 4 de abril, la IA se aprende",
   closeTitleAccent: "en una aldea",
   closeBody:
@@ -219,7 +214,7 @@ const gl: typeof es = {
     ["Tempo para asimilar", "Entre sesión e sesión hai espazo para aplicar o visto ás túas tarefas reais e volver ao grupo con dúbidas de verdade."],
     ["Pensar con asistentes virtuais", "Traballamos como formular un problema, que lle pides á IA e que decides ti, e boa parte faise falando, paseando e con papel."],
     ["Unha rede que segue despois", "Compartes casa, mesa e proxectos con profesionais de sectores distintos, e o grupo segue activo cando remata a residencia."],
-    ["Anceu × Rural Hackers", "Un coliving en plena aldea pensado para traballar e convivir, co respaldo de Rural Hackers."],
+    ["Anceu Coliving e Rural Hackers", "Rural GPT é un produto respaldado por Anceu Coliving e Rural Hackers."],
   ],
   whyClose: "Formación de calidade,",
   whyCloseGreen: "sen maxia nin fume",
@@ -241,19 +236,17 @@ const gl: typeof es = {
     ["Prazas", "12"],
     ["Onde", "Anceu Coliving"],
     ["Inclúe", "Formación, aloxamento e todas as comidas"],
+    ["Mascotas", "Podes vir coa túa mascota"],
   ],
   resCta: `Reserva a túa praza a ${currentPrice} €`,
   foodAlt: "Paella na terraza de Anceu durante a residencia",
+  petAlt: "Mascota en Anceu",
   teamTitle: "Formación de profesionais",
   teamTitleGreen: "que usan a IA cada día",
   teamIntro:
     "A IA cambia cada poucas semanas, así que revisamos o temario antes de cada edición e ensinamos o que se usa no momento da formación.",
   teamPhotoAlt: "Sesión da residencia na sala de Anceu",
-  team: [
-    ["Nacho Márquez", "Cofundador de Rural Hackers", "Formador con moitos anos de experiencia e un traballo práctico intenso en IA. Explica desde a aplicación real e adapta cada sesión ao nivel de quen ten diante."],
-    ["Agustín Jamardo", "Anceu Coliving · Rural Hackers", "Enxeñeiro de software especializado en back-end. Fundou Anceu Coliving en 2020, é cofundador de Rural Hackers e leva máis de doce anos traballando en remoto e construíndo ferramentas con IA."],
-  ],
-  teamSmall: "Rural GPT é unha iniciativa de Rural Hackers e Anceu Coliving.",
+  teamSmall: "Rural GPT é un produto respaldado por Anceu Coliving e Rural Hackers.",
   workshopsTitle: "Obradoiros dun día",
   workshopsBody:
     "Xornadas presenciais en Anceu sobre un tema concreto, con grupo reducido e comida incluída.",
@@ -263,13 +256,6 @@ const gl: typeof es = {
   dataBody:
     "Se traballas con información de clientes, ensinámosche a facelo cumprindo o RXPD e a LOPDGDD, con ferramentas con garantías de confidencialidade e modelos aloxados na UE, como Langdock.",
   faqTitle: "Preguntas frecuentes",
-  faq: [
-    ["Necesito coñecementos técnicos?", "As formacións están pensadas para profesionais sen perfil técnico e partimos das túas tarefas reais."],
-    ["Que teño que levar?", "O teu portátil e unha lista das tarefas que máis tempo che quitan."],
-    ["Que inclúe o prezo?", "Todos os paquetes inclúen a formación, o aloxamento en Anceu Coliving e todas as comidas."],
-    ["Podo facturalo á miña empresa?", "Si. Facémosche factura a nome da túa empresa."],
-    ["Que pasa despois?", "O grupo segue activo para resolver dúbidas e manter o contacto co resto de participantes."],
-  ],
   closeTitle: "Do 1 ao 4 de abril, a IA apréndese",
   closeTitleAccent: "nunha aldea",
   closeBody:
@@ -277,6 +263,8 @@ const gl: typeof es = {
 };
 
 const copy = isGl ? gl : es;
+const faq = getResidenceFaq(locale);
+const members = getTeam(locale);
 const reserveLabel = isEarlyBird ? copy.ctaEarly : copy.ctaNow;
 const navIds = ["top", "residencia", "resultados", "equipo", "talleres", "faq"];
 
@@ -296,7 +284,7 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: copy.faq.map(([question, answer]) => ({
+    mainEntity: faq.map(([question, answer]) => ({
       "@type": "Question",
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
@@ -328,7 +316,7 @@ const team = photo("equipo");
 >
   <div class="home" id="top">
     <header class="nav">
-      <a href={homeUrl} class="logo bb">RURALGPT</a>
+      <a href={homeUrl} class="logo bb" translate="no">RURALGPT</a>
       <nav class="pill" aria-label={copy.navAria} id="home-nav">
         {copy.nav.map((label, i) => (
           <a href={i === 0 ? homeUrl : `#${navIds[i]}`} data-target={navIds[i]} class:list={[{ active: i === 0 }]}>
@@ -439,6 +427,7 @@ const team = photo("equipo");
           </dl>
           <a href={reserveUrl} class="btn btn-gold btn-lg">{copy.resCta} ↗</a>
         </div>
+        {PET_PHOTO && <img class="food" src={PET_PHOTO} alt={copy.petAlt} loading="lazy" />}
         <img class="food" src={food.src} srcset={food.srcset} sizes="(max-width: 900px) 100vw, 360px" alt={copy.foodAlt} loading="lazy" width="800" height="600" />
       </div>
     </section>
@@ -449,16 +438,16 @@ const team = photo("equipo");
         <p class="team-intro">{copy.teamIntro}</p>
         <div class="grid g300 team">
           <img class="team-photo" src={team.src} srcset={team.srcset} sizes="(max-width: 900px) 100vw, 380px" alt={copy.teamPhotoAlt} loading="lazy" width="800" height="600" />
-          {copy.team.map(([name, role, text], i) => (
+          {members.map((member) => (
             <div class="card card-white">
-              {i === 0 ? (
-                <div class="avatar bb" aria-hidden="true"><span>NM</span></div>
+              {member.photo ? (
+                <img class="avatar" src={member.photo} alt={member.name} width="72" height="72" loading="lazy" />
               ) : (
-                <img class="avatar" src="/images/agus.png" alt="Agustín Jamardo" width="72" height="72" loading="lazy" />
+                <div class="avatar bb" aria-hidden="true" translate="no"><span>{member.initials}</span></div>
               )}
-              <h3 class="person">{name}</h3>
-              <p class="card-tag">{role}</p>
-              <p class="card-body">{text}</p>
+              <h3 class="person">{member.name}</h3>
+              <p class="card-tag">{member.role}</p>
+              <p class="card-body">{member.text}</p>
             </div>
           ))}
         </div>
@@ -483,7 +472,7 @@ const team = photo("equipo");
       <div class="wrap-faq">
         <h2 class="bb">{copy.faqTitle}</h2>
         <div class="faq">
-          {copy.faq.map(([q, a]) => (
+          {faq.map(([q, a]) => (
             <details>
               <summary>{q}</summary>
               <p>{a}</p>
@@ -499,7 +488,7 @@ const team = photo("equipo");
         <p class="lead">{copy.closeBody}</p>
         <a href={reserveUrl} class="btn btn-gold btn-lg">{reserveLabel} ↗</a>
         <div class="foot">
-          <span class="bb foot-logo">RURALGPT</span>
+          <span class="bb foot-logo" translate="no">RURALGPT</span>
           <span class="foot-links">
             <a href="mailto:hola@ruralgpt.gal">hola@ruralgpt.gal</a>
             <a href={t("footer.legal_href")}>{t("footer.legal")}</a>

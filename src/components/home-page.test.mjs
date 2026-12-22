@@ -75,3 +75,51 @@ test("home uses responsive photos with the existing variants", async () => {
   assert.match(home, /srcset/);
   assert.match(home, /\[480, 800, 1200\]/);
 });
+
+test("home names the backers without the old cross wording", async () => {
+  const home = await read("components/HomePage.astro");
+
+  assert.doesNotMatch(home, /Anceu × Rural Hackers/);
+  assert.match(home, /Anceu Coliving y Rural Hackers/);
+  assert.match(home, /Anceu Coliving e Rural Hackers/);
+  assert.match(home, /Rural GPT es un producto respaldado por Anceu Coliving y Rural Hackers\./);
+  assert.match(home, /Rural GPT é un produto respaldado por Anceu Coliving e Rural Hackers\./);
+  assert.doesNotMatch(home, /es una iniciativa de|é unha iniciativa de/);
+});
+
+test("the team is five people, with photos or untranslatable initials", async () => {
+  const [home, team] = await Promise.all([
+    read("components/HomePage.astro"),
+    read("data/team.ts"),
+  ]);
+
+  for (const name of ["Nacho Márquez", "Agustín Jamardo", "África Rodríguez", "Ana Lagun", "Lucía Fernández Abuchdid"]) {
+    assert.match(team, new RegExp(name));
+  }
+  for (const photo of ["nacho\\.png", "agus\\.png", "africa\\.jpg"]) {
+    assert.match(team, new RegExp(`/images/${photo}`));
+  }
+  assert.match(team, /Se encarga de la logística, las operaciones y la facilitación en Rural Hackers\./);
+  assert.match(team, /Lleva la comunicación de Rural GPT\./);
+  assert.match(team, /Leva a comunicación de Rural GPT\./);
+  assert.match(home, /getTeam\(locale\)/);
+  assert.match(home, /translate="no"[^>]*>\s*<span>\{member\.initials\}/);
+  assert.match(home, /class="logo bb" translate="no"/);
+  assert.match(home, /class="bb foot-logo" translate="no"/);
+  assert.doesNotMatch(home, />NM</);
+});
+
+test("pets are welcome: practical fact, FAQ and a photo slot with no broken image", async () => {
+  const [home, faq] = await Promise.all([
+    read("components/HomePage.astro"),
+    read("data/residence-faq.ts"),
+  ]);
+
+  assert.match(home, /\["Mascotas", "Puedes venir con tu mascota"\]/);
+  assert.match(home, /\["Mascotas", "Podes vir coa túa mascota"\]/);
+  assert.match(faq, /Puedes venir con tu mascota a la residencia\./);
+  assert.match(faq, /Podes vir coa túa mascota á residencia\./);
+  assert.match(home, /getResidenceFaq\(locale\)/);
+  assert.match(home, /const PET_PHOTO = ""/);
+  assert.match(home, /\{PET_PHOTO && /);
+});
