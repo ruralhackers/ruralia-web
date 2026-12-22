@@ -36,8 +36,8 @@ const team: Record<"gl" | "es", TeamMember[]> = {
     {
       name: "Lucía Fernández Abuchdid",
       role: "Comunicación · Rural GPT",
-      text: "Leva a comunicación de Rural GPT.",
-      initials: "LF",
+      text: "Licenciada en Ciencias da Comunicación, especializada en opinión pública e publicidade. Fundadora de A Rede: comunicación para proxectos culturais, entidades sociais e pequenas empresas do rural galego.",
+      photo: "/images/lucia.webp",
     },
   ],
   es: [
@@ -68,8 +68,8 @@ const team: Record<"gl" | "es", TeamMember[]> = {
     {
       name: "Lucía Fernández Abuchdid",
       role: "Comunicación · Rural GPT",
-      text: "Lleva la comunicación de Rural GPT.",
-      initials: "LF",
+      text: "Licenciada en Ciencias de la Comunicación, especializada en opinión pública y publicidad. Fundadora de A Rede: comunicación para proyectos culturales, entidades sociales y pequeñas empresas del rural gallego.",
+      photo: "/images/lucia.webp",
     },
   ],
 };
