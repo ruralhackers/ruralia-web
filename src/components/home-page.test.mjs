@@ -43,10 +43,17 @@ test("home drops the old campaign content and forbidden wording", async () => {
   assert.doesNotMatch(home, /room-102/);
 });
 
-test("reservation and Instagram constants fall back when empty", async () => {
+test("only the early bird tier links to Stripe; reservation and Instagram fall back when empty", async () => {
   const home = await read("components/HomePage.astro");
 
-  assert.match(home, /const RESIDENCE_STRIPE_URL = ""/);
+  assert.match(
+    home,
+    /\{ price: 540, until: "2027-01-06", stripeUrl: "https:\/\/buy\.stripe\.com\/14AfZi8Km9BV3mLaV4eZ203" \}/,
+  );
+  assert.match(home, /\{ price: 650, until: "2027-02-15", stripeUrl: "" \}/);
+  assert.match(home, /\{ price: 770, until: "2027-12-31", stripeUrl: "" \}/);
+  assert.equal(home.match(/buy\.stripe\.com/g).length, 1);
+  assert.match(home, /TIERS\[currentIndex\]\.stripeUrl \|\|/);
   assert.match(home, /const INSTAGRAM_URL = ""/);
   assert.match(
     home,
