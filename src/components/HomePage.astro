@@ -15,16 +15,16 @@ const { locale } = Astro.props;
 const isGl = locale === "gl";
 const t = useTranslations(locale);
 
-// Inscription link (Stripe). Empty until it exists: buttons fall back to mailto.
-const RESIDENCE_STRIPE_URL = "";
 // Rural GPT Instagram. Empty until we have it: falls back to the June residence page.
 const INSTAGRAM_URL = "";
 
 // Price tiers. `until` is the last day (inclusive) of each tier, as ISO date.
+// `stripeUrl` is the payment link for that exact price. Empty until it exists:
+// buttons fall back to mailto.
 const TIERS = [
-  { price: 540, until: "2027-01-06" },
-  { price: 650, until: "2027-02-15" },
-  { price: 770, until: "2027-12-31" },
+  { price: 540, until: "2027-01-06", stripeUrl: "https://buy.stripe.com/14AfZi8Km9BV3mLaV4eZ203" },
+  { price: 650, until: "2027-02-15", stripeUrl: "" },
+  { price: 770, until: "2027-12-31", stripeUrl: "" },
 ];
 const today = new Date().toISOString().slice(0, 10);
 const currentIndex = Math.max(
@@ -35,7 +35,7 @@ const currentPrice = TIERS[currentIndex].price;
 const isEarlyBird = currentIndex === 0;
 
 const reserveUrl =
-  RESIDENCE_STRIPE_URL ||
+  TIERS[currentIndex].stripeUrl ||
   "mailto:hola@ruralgpt.gal?subject=Reserva%20Residencia%20IA%202027";
 const resultsUrl =
   INSTAGRAM_URL ||
